@@ -17,78 +17,78 @@ const QUIZ_QUESTIONS = [
     id: 2,
     category: "Science",
     question: "This sign represents",
-    options: ["Give way", "Hospital ahead", "Trafficisland ahead", "Mercury"],
-    answer: 1
+    options: ["Give way", "Hospital ahead", "Trafficisland ahead", "One way sign"],
+    answer: 0
     
   },
   {
     id: 3,
     category: "Science",
     question: "This sign represents",
-    options: ["No entry sign", "One way sign", "No Entry for cars and motor cycles sign", "Hydrogen"],
-    answer: 2
+    options: ["No entry sign", "One way sign", "No Entry for cars and motor cycles sign", "Road closed sign"],
+    answer: 0
   },
   {
     id: 4,
     category: "Science",
-    question: "Which organelle is known as the powerhouse of the cell?",
-    options: ["Nucleus", "Ribosome", "Golgi body", "Mitochondria"],
-    answer: 3
+    question: "This sign represents",
+    options: ["No entry sign", "NO vehicles in both direction sign", "One-way traffic sign", "None of the above"],
+    answer: 2
   },
   {
     id: 5,
     category: "Science",
-    question: "What is the hardest naturally occurring substance on Earth?",
-    options: ["Diamond", "Quartz", "Steel", "Granite"],
+    question: "This sign represents",
+    options: ["Horn prohibited", "Compulsory sound horn", "May sound horn", "None of the above"],
     answer: 0
   },
   {
     id: 6,
     category: "Science",
-    question: "How many bones are there in an adult human body?",
-    options: ["186", "206", "226", "246"],
-    answer: 1
+    question: "This sign represents",
+    options: ["Bullock cart prohibited", "Cycle prohibited", "All vehicles prohibited", "No entry"],
+    answer: 0
   },
   {
     id: 7,
     category: "Science",
-    question: "At sea level, at what temperature does water boil in Celsius?",
-    options: ["90 degrees", "95 degrees", "100 degrees", "110 degrees"],
-    answer: 2
+    question: "This sign represents",
+    options: ["U-Turn Prohibited sign", "Right turn prohibited sign", "Overtaking through left prohibited sign", "Right turn sign"],
+    answer: 1
   },
   {
     id: 8,
     category: "Science",
-    question: "What is the largest organ of the human body?",
-    options: ["Liver", "Brain", "Lungs", "Skin"],
-    answer: 3
+    question: "This sign represents",
+    options: ["Overtaking prohibited  through the left side", "Turn left ", "Left turn prohibited", "None of the above"],
+    answer: 2
   },
   {
     id: 9,
     category: "Science",
-    question: "Which element has the atomic number 1?",
-    options: ["Hydrogen", "Helium", "Oxygen", "Carbon"],
-    answer: 0
+    question: "This sign represents",
+    options: ["Right turn prohibited", "Sharp curve to the right", "U-Turn Prohibited", "Right hand curve"],
+    answer: 2
   },
   {
     id: 10,
     category: "Science",
-    question: "Which vitamin is produced by human skin when exposed to sunlight?",
-    options: ["Vitamin A", "Vitamin D", "Vitamin C", "Vitamin B12"],
+    question: "This sign represents",
+    options: ["Speed limit 2 km/h", "No entry for vehicles having more than 2 meters width", "No entry for vehicles having more than 2 meters height", "No entry for vehicles having more than 2 meters radius"],
     answer: 1
   },
   {
     id: 11,
     category: "Science",
-    question: "What is the chemical formula of common table salt?",
-    options: ["KCl", "CaCO3", "NaCl", "NaOH"],
+    question: "This sign represents",
+    options: ["Entry only for vehicles with height above 3.5 meters", "Entry only for vehicles with width above 3.5 meters", "Entry for vehicles having height not exceeding 3.5 meters", "Entry for vehicles having height exceeding 3.5 meters"],
     answer: 2
   },
   {
     id: 12,
     category: "Science",
-    question: "Which is the largest planet in our solar system?",
-    options: ["Saturn", "Neptune", "Earth", "Jupiter"],
+    question: "This sign represents",
+    options: ["Drive the vehicle not exceeding 50 km/hr", "Drive the vehicle at 50 km/hr", "Earth", "Jupiter"],
     answer: 3
   },
   {
