@@ -215,113 +215,113 @@ const QUIZ_QUESTIONS = [
   {
     id: 30,
     category: "History",
-    question: "Who wrote The Communist Manifesto together with Friedrich Engels?",
+    question: "This sign represents",
     options: ["Vladimir Lenin", "Karl Marx", "Joseph Stalin", "Leon Trotsky"],
     answer: 1
   },
   {
     id: 31,
     category: "History",
-    question: "In which year did the Berlin Wall fall?",
-    options: ["1985", "1987", "1989", "1991"],
+    question: "This sign represents",
+    options: ["Berlin Wall falling", "In which year did the Berlin Wall fall?", "1985", "1987", "1989", "1991"],
     answer: 2
   },
   {
     id: 32,
     category: "History",
-    question: "Which ship sank in 1912 during its maiden voyage?",
+    question: "This sign represents",
     options: ["Lusitania", "Britannic", "Mayflower", "Titanic"],
     answer: 3
   },
   {
     id: 33,
     category: "History",
-    question: "Who was the first person to walk on the Moon?",
-    options: ["Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "Michael Collins"],
-    answer: 0
+    question: "This sign represents",
+    options: ["Who was the first person to walk on the Moon?", "Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "Michael Collins"],
+    answer: 1
   },
   {
     id: 34,
     category: "History",
-    question: "The Renaissance began in which country?",
-    options: ["France", "Italy", "England", "Spain"],
+    question: "This sign represents",
+    options: ["The Renaissance began in which country?", "France", "Italy", "England", "Spain"],
     answer: 1
   },
   {
     id: 35,
     category: "History",
-    question: "Julius Caesar was a leader of which empire?",
-    options: ["Ottoman", "Persian", "Roman", "Byzantine"],
+    question: "This sign represents",
+    options: ["Julius Caesar was a leader of which empire?", "Ottoman", "Persian", "Roman", "Byzantine"],
     answer: 2
   },
   {
     id: 36,
     category: "History",
-    question: "In which year did India gain independence from British rule?",
+    question: "This sign represents",
     options: ["1930", "1942", "1945", "1947"],
     answer: 3
   },
   {
     id: 37,
     category: "History",
-    question: "Who led the 1492 expedition that reached the Americas for Spain?",
+    question: "This sign represents",
     options: ["Christopher Columbus", "Ferdinand Magellan", "Vasco da Gama", "Amerigo Vespucci"],
     answer: 0
   },
   {
     id: 38,
     category: "History",
-    question: "In which year did the French Revolution begin?",
+    question: "This sign represents",
     options: ["1776", "1789", "1804", "1815"],
     answer: 1
   },
   {
     id: 39,
     category: "History",
-    question: "Which British queen reigned for 63 years in the 19th century?",
+    question: "This sign represents",
     options: ["Elizabeth I", "Anne", "Victoria", "Mary II"],
     answer: 2
   },
   {
     id: 40,
     category: "History",
-    question: "Who led India's non-violent independence movement?",
+    question: "This sign represents",
     options: ["Jawaharlal Nehru", "Subhas Chandra Bose", "Bhagat Singh", "Mahatma Gandhi"],
     answer: 3
   },
   {
     id: 41,
     category: "History",
-    question: "In which year did the First World War begin?",
-    options: ["1914", "1916", "1918", "1920"],
-    answer: 0
+    question: "This sign represents",
+    options: ["In which year did the First World War begin?", "1914", "1916", "1918", "1920"],
+    answer: 1
   },
   {
     id: 42,
     category: "History",
-    question: "Which city was divided by a wall from 1961 to 1989?",
-    options: ["Vienna", "Berlin", "Prague", "Warsaw"],
+    question: "This sign represents",
+    options: ["Which city was divided by a wall from 1961 to 1989?", "Vienna", "Berlin", "Prague", "Warsaw"],
     answer: 1
   },
   {
     id: 43,
     category: "History",
-    question: "Who was the first emperor of a unified China?",
-    options: ["Kublai Khan", "Sun Yat-sen", "Qin Shi Huang", "Emperor Wu"],
+    question: "This sign represents",
+    options: ["Who was the first emperor of a unified China?", "Kublai Khan", "Sun Yat-sen", "Qin Shi Huang", "Emperor Wu"],
     answer: 2
   },
   {
     id: 44,
     category: "History",
-    question: "In which year was the Magna Carta sealed?",
-    options: ["1066", "1189", "1305", "1215"],
+    question: "This sign represents",
+    options: ["In which year was the Magna Carta sealed?", "1066", "1189", "1305", "1215"],
     answer: 3
   },
   {
     id: 45,
     category: "History",
-    question: "Which country was the first to grant women the right to vote nationally, in 1893?",
-    options: ["New Zealand", "Australia", "Finland", "Norway"],
+    question: "This sign represents",
+    options: ["Which country was the first to grant women the right to vote nationally, in 1893?", "New Zealand", "Australia", "Finland", "Norway"],
     answer: 0
   },
 
@@ -329,92 +329,92 @@ const QUIZ_QUESTIONS = [
   {
     id: 46,
     category: "Geography",
-    question: "What is the largest ocean on Earth?",
-    options: ["Atlantic", "Pacific", "Indian", "Arctic"],
+    question: "This sign represents",
+    options: ["What is the largest ocean on Earth?", "Atlantic", "Pacific", "Indian", "Arctic"],
     answer: 1
   },
   {
     id: 47,
     category: "Geography",
-    question: "What is the capital city of Japan?",
-    options: ["Osaka", "Kyoto", "Tokyo", "Nagoya"],
+    question: "This sign represents",
+    options: ["What is the capital city of Japan?", "Osaka", "Kyoto", "Tokyo", "Nagoya"],
     answer: 2
   },
   {
     id: 48,
     category: "Geography",
-    question: "Which is the longest river in the world?",
-    options: ["Amazon", "Yangtze", "Mississippi", "Nile"],
+    question: "This sign represents",
+    options: ["Which is the longest river in the world?", "Amazon", "Yangtze", "Mississippi", "Nile"],
     answer: 3
   },
   {
     id: 49,
     category: "Geography",
-    question: "Which is the largest hot desert in the world?",
-    options: ["Sahara", "Gobi", "Kalahari", "Arabian"],
+    question: "This sign represents",
+    options: ["Which is the largest hot desert in the world?", "Sahara", "Gobi", "Kalahari", "Arabian"],
     answer: 0
   },
   {
     id: 50,
     category: "Geography",
-    question: "Mount Everest lies in which mountain range?",
-    options: ["Andes", "Himalayas", "Alps", "Rockies"],
+    question: "This sign represents",
+    options: ["Mount Everest lies in which mountain range?", "Andes", "Himalayas", "Alps", "Rockies"],
     answer: 1
   },
   {
     id: 51,
     category: "Geography",
-    question: "The Amazon rainforest lies mostly in which country?",
-    options: ["Peru", "Colombia", "Brazil", "Venezuela"],
+    question: "This sign represents",
+    options: ["The Amazon rainforest lies mostly in which country?", "Peru", "Colombia", "Brazil", "Venezuela"],
     answer: 2
   },
   {
     id: 52,
     category: "Geography",
-    question: "Which is the smallest country in the world by area?",
-    options: ["Monaco", "Nauru", "San Marino", "Vatican City"],
+    question: "This sign represents",
+    options: ["Which is the smallest country in the world by area?", "Monaco", "Nauru", "San Marino", "Vatican City"],
     answer: 3
   },
   {
     id: 53,
     category: "Geography",
-    question: "What is the capital city of Australia?",
-    options: ["Canberra", "Sydney", "Melbourne", "Perth"],
+    question: "This sign represents",
+    options: ["What is the capital city of Australia?", "Canberra", "Sydney", "Melbourne", "Perth"],
     answer: 0
   },
   {
     id: 54,
     category: "Geography",
-    question: "Which country is called the Land of the Rising Sun?",
-    options: ["China", "Japan", "Thailand", "South Korea"],
+    question: "This sign represents",
+    options: ["Which country is called the Land of the Rising Sun?", "China", "Japan", "Thailand", "South Korea"],
     answer: 1
   },
   {
     id: 55,
     category: "Geography",
-    question: "Which is the longest continental mountain range in the world?",
-    options: ["Himalayas", "Rockies", "Andes", "Alps"],
+    question: "This sign represents",
+    options: ["Which is the longest continental mountain range in the world?", "Himalayas", "Rockies", "Andes", "Alps"],
     answer: 2
   },
   {
     id: 56,
     category: "Geography",
-    question: "Which sea lies between Europe and Africa?",
-    options: ["Red Sea", "Black Sea", "Caspian Sea", "Mediterranean Sea"],
+    question: "This sign represents",
+    options: ["Which sea lies between Europe and Africa?", "Red Sea", "Black Sea", "Caspian Sea", "Mediterranean Sea"],
     answer: 3
   },
   {
     id: 57,
     category: "Geography",
-    question: "Which country has the largest land area in the world?",
-    options: ["Russia", "Canada", "China", "United States"],
+    question: "This sign represents",
+    options: ["Which country has the largest land area in the world?", "Russia", "Canada", "China", "United States"],
     answer: 0
   },
   {
     id: 58,
     category: "Geography",
-    question: "What is the capital city of Canada?",
-    options: ["Toronto", "Ottawa", "Vancouver", "Montreal"],
+    question: "This sign represents",
+    options: ["What is the capital city of Canada?", "Toronto", "Ottawa", "Vancouver", "Montreal"],
     answer: 1
   },
   {
