@@ -88,129 +88,129 @@ const QUIZ_QUESTIONS = [
     id: 12,
     category: "Science",
     question: "This sign represents",
-    options: ["Drive the vehicle not exceeding 50 km/hr", "Drive the vehicle at 50 km/hr", "Earth", "Jupiter"],
-    answer: 3
+    options: ["Drive the vehicle not exceeding 50 km/hr", "Drive the vehicle at 50 km/hr", "Drive the vehicle exceeding 50 km/hr", "School zone sign"],
+    answer: 0
   },
   {
     id: 13,
     category: "Science",
-    question: "Which organ in the human body produces insulin?",
-    options: ["Pancreas", "Kidney", "Stomach", "Spleen"],
-    answer: 0
+    question: "This sign represents",
+    options: ["End of restriction", "Do not stop", "No parking", "No stopping"],
+    answer: 2
   },
   {
     id: 14,
     category: "Science",
-    question: "What is the most abundant gas in Earth's atmosphere?",
-    options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Argon"],
-    answer: 1
+    question: "This sign represents",
+    options: ["Bus Stop", "Bus way", "Mandatory bus track", "Bus parking"],
+    answer: 0
   },
   {
     id: 15,
     category: "Science",
-    question: "Who proposed the theory of general relativity?",
-    options: ["Isaac Newton", "Niels Bohr", "Albert Einstein", "Galileo Galilei"],
+    question: "This sign represents",
+    options: ["Keep left", "There is no road to the left", "Compulsory turn left", "Left turn"],
     answer: 2
   },
   {
     id: 16,
     category: "Science",
-    question: "What is the pH value of pure water?",
-    options: ["0", "5", "9", "7"],
-    answer: 3
+    question: "This sign represents",
+    options: ["Compulsory one way", "Compulsory straight ahead", "No side roads", "Unit directional traffic"],
+    answer: 1
   },
   {
     id: 17,
     category: "Science",
-    question: "Which metal is liquid at room temperature?",
-    options: ["Mercury", "Lead", "Aluminium", "Tin"],
-    answer: 0
+    question: "This sign represents",
+    options: ["Road to the right in front", "There are roads ahead and to the right", "Compulsory go ahead or turn to right", "Right hand curve in straight road"],
+    answer: 2
   },
   {
     id: 18,
     category: "Science",
-    question: "How many chambers does the human heart have?",
-    options: ["Two", "Four", "Three", "Six"],
-    answer: 1
+    question: "This sign represents",
+    options: ["Compulsory ahead or turn right", "Left hand curve in straight road", "Side road ahead", "Compulsory ahead or turn left"],
+    answer: 3
   },
   {
     id: 19,
     category: "Science",
-    question: "Which force keeps the planets in orbit around the Sun?",
-    options: ["Magnetism", "Friction", "Gravity", "Tension"],
+    question: "This sign represents",
+    options: ["Road closed", "No parking", "End of speed restriction", "No entry"],
     answer: 2
   },
   {
     id: 20,
     category: "Science",
-    question: "Which structure gives a plant cell its green colour?",
-    options: ["Vacuole", "Cell wall", "Nucleus", "Chloroplast"],
+    question: "This sign represents",
+    options: ["Entry through right side prohibited", "Entry through left side prohibited", "No entry", "Overtaking prohibited"],
     answer: 3
   },
   {
     id: 21,
     category: "Science",
-    question: "A dolphin is which type of animal?",
-    options: ["Mammal", "Fish", "Reptile", "Amphibian"],
-    answer: 0
+    question: "This sign represents",
+    options: ["No entry", "One way traffic", "No entry for both side vehicles", "Overtaking prohibited"],
+    answer: 1
   },
   {
     id: 22,
     category: "Science",
-    question: "What is the smallest unit of a chemical element?",
-    options: ["Molecule", "Atom", "Cell", "Electron"],
-    answer: 1
+    question: "This sign represents",
+    options: ["Turn right ahead", "Right hairpin bend", "Keep right", "Right hand curve"],
+    answer: 3
   },
   {
     id: 23,
     category: "Science",
-    question: "Which blood type is known as the universal donor for red cells?",
-    options: ["AB positive", "A negative", "O negative", "B positive"],
-    answer: 2
+    question: "This sign represents",
+    options: ["Left hand curve", "Left ascent", "Keep left", "Turn left ahead"],
+    answer: 0
   },
   {
     id: 24,
     category: "Science",
-    question: "Roughly how fast does light travel in a vacuum?",
-    options: ["300 km per second", "3,000 km per second", "30,000 km per second", "300,000 km per second"],
-    answer: 3
+    question: "This sign represents",
+    options: ["Right hairpin bend", "Right turn ahead", "Right descent", "Right hand curve"],
+    answer: 0
   },
   {
     id: 25,
     category: "Science",
-    question: "What is the study of fossils called?",
-    options: ["Palaeontology", "Archaeology", "Geology", "Botany"],
-    answer: 0
+    question: "This sign represents",
+    options: ["Left hand curve", "Turn left ahead", "Left hairpin bend", "Keep left"],
+    answer: 2
   },
 
   /* ---------------- History (26 - 45) ---------------- */
   {
     id: 26,
     category: "History",
-    question: "In which year did the Second World War end?",
-    options: ["1943", "1945", "1947", "1950"],
+    question: "This sign represents",
+    options: ["Left descent", "Left reverse bend", "Left hairpin bend", "Left hand curve"],
     answer: 1
   },
   {
     id: 27,
     category: "History",
-    question: "Who was the first President of the United States?",
-    options: ["Thomas Jefferson", "Abraham Lincoln", "George Washington", "John Adams"],
-    answer: 2
+    question: "This sign represents",
+    options: ["Right reverse bend", "Right hairpin bend", "Turn right and go ahead", "Right hand curve"],
+    answer: 1
   },
   {
     id: 28,
     category: "History",
-    question: "The Great Wall is located in which country?",
-    options: ["Japan", "India", "Mongolia", "China"],
-    answer: 3
+    question: "This sign represents",
+    options: ["Steep ascent", "Steep descent", "Hill climbing", "Towing vehicle"],
+    answer: 0
   },
   {
     id: 29,
     category: "History",
-    question: "Which ancient civilisation built the pyramids at Giza?",
-    options: ["Ancient Egypt", "Ancient Greece", "Ancient Rome", "Babylon"],
-    answer: 0
+    question: "This sign represents",
+    options: ["Steep ascent", "Towing vehicle", "Slippery road", "Steep descent"],
+    answer: 3
   },
   {
     id: 30,
