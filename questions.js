@@ -216,113 +216,113 @@ const QUIZ_QUESTIONS = [
     id: 30,
     category: "History",
     question: "This sign represents",
-    options: ["Vladimir Lenin", "Karl Marx", "Joseph Stalin", "Leon Trotsky"],
-    answer: 1
+    options: ["Narrow road ahead", "Tunnel entry", "Roads on both sides ahead", "Narrow bridge ahead"],
+    answer: 0
   },
   {
     id: 31,
     category: "History",
     question: "This sign represents",
-    options: ["Berlin Wall falling", "In which year did the Berlin Wall fall?", "1985", "1987", "1989", "1991"],
+    options: ["Narrow road ahead", "Y-Intersection", "Road widens ahead", "Roads on both sides in front"],
     answer: 2
   },
   {
     id: 32,
     category: "History",
     question: "This sign represents",
-    options: ["Lusitania", "Britannic", "Mayflower", "Titanic"],
+    options: ["Falling rocks", "Slippery road", "Dip on road", "Loose gravel"],
     answer: 3
   },
   {
     id: 33,
     category: "History",
     question: "This sign represents",
-    options: ["Who was the first person to walk on the Moon?", "Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "Michael Collins"],
-    answer: 1
+    options: ["Cycle track", "Cycle crossing prohibited", "Cycle crossing", "Motorcycle track"],
+    answer: 0
   },
   {
     id: 34,
     category: "History",
     question: "This sign represents",
-    options: ["The Renaissance began in which country?", "France", "Italy", "England", "Spain"],
+    options: ["Cattle prohibited", "Possibility of cattle on road", "Vehicles carrying cattle prohibited", "Vehicles carrying cattle allowed"],
     answer: 1
   },
   {
     id: 35,
     category: "History",
     question: "This sign represents",
-    options: ["Julius Caesar was a leader of which empire?", "Ottoman", "Persian", "Roman", "Byzantine"],
-    answer: 2
+    options: ["School ahead", "Pedestrians crossing", "Footpath for school children", "School children crossing"],
+    answer: 0
   },
   {
     id: 36,
     category: "History",
     question: "This sign represents",
-    options: ["1930", "1942", "1945", "1947"],
-    answer: 3
+    options: ["Bridge ahead", "Ferry", "Airport ahead", "Ship port ahead"],
+    answer: 1
   },
   {
     id: 37,
     category: "History",
     question: "This sign represents",
-    options: ["Christopher Columbus", "Ferdinand Magellan", "Vasco da Gama", "Amerigo Vespucci"],
+    options: ["Barrier ahead", "Railway crossing ahead", "Weighbridge ahead", "Ferry"],
     answer: 0
   },
   {
     id: 38,
     category: "History",
     question: "This sign represents",
-    options: ["1776", "1789", "1804", "1815"],
-    answer: 1
+    options: ["Drainage in middle", "Bridge ahead", "Gap in median", "U-turn"],
+    answer: 2
   },
   {
     id: 39,
     category: "History",
     question: "This sign represents",
-    options: ["Elizabeth I", "Anne", "Victoria", "Mary II"],
-    answer: 2
+    options: ["No parking I", "Cross road", "Road ends", "No entry"],
+    answer: 1
   },
   {
     id: 40,
     category: "History",
     question: "This sign represents",
-    options: ["Jawaharlal Nehru", "Subhas Chandra Bose", "Bhagat Singh", "Mahatma Gandhi"],
-    answer: 3
+    options: ["Left turn", "Left side road junction", "T-Road", "Compulsory go ahead or turn left"],
+    answer: 1
   },
   {
     id: 41,
     category: "History",
     question: "This sign represents",
-    options: ["In which year did the First World War begin?", "1914", "1916", "1918", "1920"],
-    answer: 1
+    options: ["Y-Intersection left", "Left side road junction", "Side road left", "Compulsory go ahead or turn left"],
+    answer: 0
   },
   {
     id: 42,
     category: "History",
     question: "This sign represents",
-    options: ["Which city was divided by a wall from 1961 to 1989?", "Vienna", "Berlin", "Prague", "Warsaw"],
+    options: ["Right side road junction", "Y-Intersection right", "Side road right", "Compulsory go ahead or turn right"],
     answer: 1
   },
   {
     id: 43,
     category: "History",
     question: "This sign represents",
-    options: ["Who was the first emperor of a unified China?", "Kublai Khan", "Sun Yat-sen", "Qin Shi Huang", "Emperor Wu"],
+    options: ["Y-Intersection left", "Turn right", "Y-Intersection", "Y-Intersection right"],
     answer: 2
   },
   {
     id: 44,
     category: "History",
     question: "This sign represents",
-    options: ["In which year was the Magna Carta sealed?", "1066", "1189", "1305", "1215"],
-    answer: 3
+    options: ["Right and left road divides", "Staggered junction ahead", "T-Intersection", "Junction ahead"],
+    answer: 1
   },
   {
     id: 45,
     category: "History",
     question: "This sign represents",
-    options: ["Which country was the first to grant women the right to vote nationally, in 1893?", "New Zealand", "Australia", "Finland", "Norway"],
-    answer: 0
+    options: ["Junction", "Roads from 3 sides join", "Roundabout", "Road restricted"],
+    answer: 2
   },
 
   /* ---------------- Geography (46 - 65) ---------------- */
@@ -330,84 +330,84 @@ const QUIZ_QUESTIONS = [
     id: 46,
     category: "Geography",
     question: "This sign represents",
-    options: ["What is the largest ocean on Earth?", "Atlantic", "Pacific", "Indian", "Arctic"],
-    answer: 1
+    options: ["Men at work", "Children playing", "Pedestrian crossing", "Mud on road"],
+    answer: 0
   },
   {
     id: 47,
     category: "Geography",
     question: "This sign represents",
-    options: ["What is the capital city of Japan?", "Osaka", "Kyoto", "Tokyo", "Nagoya"],
-    answer: 2
+    options: ["Unguarded level cross", "Guarded level cross", "Barrier ahead", "Road closed"],
+    answer: 1
   },
   {
     id: 48,
     category: "Geography",
     question: "This sign represents",
-    options: ["Which is the longest river in the world?", "Amazon", "Yangtze", "Mississippi", "Nile"],
-    answer: 3
+    options: ["Railway station near ", "Level crossing unguarded ", "Level crossing guarded ", "Train coming"],
+    answer: 1
   },
   {
     id: 49,
     category: "Geography",
     question: "This sign represents",
-    options: ["Which is the largest hot desert in the world?", "Sahara", "Gobi", "Kalahari", "Arabian"],
-    answer: 0
+    options: ["First aid post ", "Resting place ", "Hospital ", "Clinic"],
+    answer: 2
   },
   {
     id: 50,
     category: "Geography",
     question: "This sign represents",
-    options: ["Mount Everest lies in which mountain range?", "Andes", "Himalayas", "Alps", "Rockies"],
-    answer: 1
+    options: ["First aid post ", "Resting place ", "Hospital ", "Ambulance"],
+    answer: 0
   },
   {
     id: 51,
     category: "Geography",
     question: "This sign represents",
-    options: ["The Amazon rainforest lies mostly in which country?", "Peru", "Colombia", "Brazil", "Venezuela"],
-    answer: 2
+    options: ["Hospital ", "Resting place ", "First aid post ", "Clinic"],
+    answer: 1
   },
   {
     id: 52,
     category: "Geography",
     question: "This sign represents",
-    options: ["Which is the smallest country in the world by area?", "Monaco", "Nauru", "San Marino", "Vatican City"],
-    answer: 3
+    options: ["No through side road ", "Left turn ", "Bridge ahead ", "Left side service road"],
+    answer: 0
   },
   {
     id: 53,
     category: "Geography",
     question: "This sign represents",
-    options: ["What is the capital city of Australia?", "Canberra", "Sydney", "Melbourne", "Perth"],
-    answer: 0
+    options: ["Service road ahead ", "Main road ahead ", "No through road ", "Bridge ahead"],
+    answer: 2
   },
   {
     id: 54,
     category: "Geography",
     question: "This sign represents",
-    options: ["Which country is called the Land of the Rising Sun?", "China", "Japan", "Thailand", "South Korea"],
+    options: ["Parking prohibited ", "Parking both sides ", "Police aid post ", "Service road on both sides"],
     answer: 1
   },
   {
     id: 55,
     category: "Geography",
     question: "This sign represents",
-    options: ["Which is the longest continental mountain range in the world?", "Himalayas", "Rockies", "Andes", "Alps"],
-    answer: 2
+    options: ["Parking lot – scooters and motorcycles ", "Scooters and motorcycles prohibited ", "Scooters and motorcycles repairing ", "Penalty for scooters if parked"],
+    answer: 0
   },
   {
     id: 56,
     category: "Geography",
     question: "This sign represents",
-    options: ["Which sea lies between Europe and Africa?", "Red Sea", "Black Sea", "Caspian Sea", "Mediterranean Sea"],
-    answer: 3
+    options: ["No entry for private cars ", "Parking lot taxi / Taxi stand ", "Parking for police vehicles ", "No entry for taxis"],
+    answer: 1
   },
   {
     id: 57,
     category: "Geography",
     question: "This sign represents",
-    options: ["Which country has the largest land area in the world?", "Russia", "Canada", "China", "United States"],
+    options: ["Petrol pump ", "Canada", "China", "United States"],
     answer: 0
   },
   {
