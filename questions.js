@@ -406,171 +406,291 @@ const QUIZ_QUESTIONS = [
   {
     id: 57,
     category: "Geography",
-    question: "This sign represents",
-    options: ["Petrol pump ", "Canada", "China", "United States"],
-    answer: 0
+    question: "The sign represents:",
+    options: [
+      "Petrol pump",
+      "Parking lot – Cycle Rickshaws",
+      "Auto Rickshaw parking prohibited",
+      "Parking lot – Auto Rickshaws"
+    ],
+    answer: 1
   },
   {
     id: 58,
     category: "Geography",
-    question: "This sign represents",
-    options: ["What is the capital city of Canada?", "Toronto", "Ottawa", "Vancouver", "Montreal"],
-    answer: 1
+    question: "The sign represents:",
+    options: [
+      "Keep right side",
+      "Compulsory turn to right",
+      "Parking on the right allowed",
+      "None of the above"
+    ],
+    answer: 2
   },
   {
     id: 59,
     category: "Geography",
-    question: "Which river flows through Paris?",
-    options: ["Thames", "Rhine", "Seine", "Loire"],
-    answer: 2
+    question: "Which of these lights will come after Amber at a traffic light?",
+    options: [
+      "Red",
+      "Green",
+      "Green arrow light",
+      "Red or green"
+    ],
+    answer: 3
   },
   {
     id: 60,
     category: "Geography",
-    question: "Which strait separates Asia from North America?",
-    options: ["Strait of Gibraltar", "Strait of Malacca", "Strait of Hormuz", "Bering Strait"],
-    answer: 3
+    question: "When a vehicle is approaching with flashing red or blue light you should:",
+    options: [
+      "Keep to the left of the road and slow down",
+      "Stop where you are",
+      "Ignore the vehicle",
+      "Drive as fast as possible"
+    ],
+    answer: 0
   },
   {
     id: 61,
     category: "Geography",
-    question: "Which lake is the largest freshwater lake in the world by surface area?",
-    options: ["Lake Superior", "Lake Victoria", "Lake Baikal", "Lake Michigan"],
+    question: "You can open the doors on the traffic side (right side) when:",
+    options: [
+      "Traffic is clear",
+      "The car stops completely",
+      "After signaling other cars to side",
+      "If you can open and close suddenly"
+    ],
     answer: 0
   },
   {
     id: 62,
     category: "Geography",
-    question: "What is the capital city of Brazil?",
-    options: ["Rio de Janeiro", "Brasilia", "Sao Paulo", "Salvador"],
-    answer: 1
+    question: "When you observe an amber traffic light glowing in an intersection, you should:",
+    options: [
+      "Hurry to cross",
+      "Stop at the stop line",
+      "Proceed across the intersection with caution",
+      "None of the above"
+    ],
+    answer: 2
   },
   {
     id: 63,
     category: "Geography",
-    question: "The Great Barrier Reef lies off the coast of which country?",
-    options: ["Indonesia", "Philippines", "Australia", "Fiji"],
-    answer: 2
+    question: "When you are approaching a roundabout which you are about to enter you should:",
+    options: [
+      "Continue into the circular traffic at slow speed",
+      "Give way to the vehicles coming from the right direction",
+      "Use the outside lane only",
+      "Use the inside lane only"
+    ],
+    answer: 1
   },
   {
     id: 64,
     category: "Geography",
-    question: "Which is the highest uninterrupted waterfall in the world?",
-    options: ["Niagara Falls", "Victoria Falls", "Iguazu Falls", "Angel Falls"],
+    question: "When you approach an intersection and you are in main road without traffic lights, police man and traffic signs, you should:",
+    options: [
+      "Stop the vehicle and get down from vehicle to check there is no vehicle from other roads and proceed",
+      "Stop the vehicle and proceed with caution",
+      "Not change speed if the way is clear",
+      "Slow down and be cautious to negotiate the intersection"
+    ],
     answer: 3
   },
   {
     id: 65,
     category: "Geography",
-    question: "Which European country is shaped like a boot?",
-    options: ["Italy", "Greece", "Portugal", "Croatia"],
-    answer: 0
+    question: "This sign represents:",
+    options: [
+      "Request to stop the vehicle from front and pass the vehicles coming from the left",
+      "Request to stop the vehicle from front and pass the vehicles coming from behind",
+      "Request to stop the vehicle from behind and front",
+      "Request to pass the vehicle from behind and front"
+    ],
+    answer: 2
   },
 
   /* ---------------- Technology (66 - 80) ---------------- */
   {
     id: 66,
     category: "Technology",
-    question: "What does CPU stand for?",
-    options: ["Central Print Unit", "Central Processing Unit", "Computer Power Unit", "Core Program Utility"],
-    answer: 1
+    question: "This sign represents:",
+    options: [
+      "Request to stop the vehicle from front",
+      "Request to stop the vehicle from behind",
+      "Request to pass the vehicle from front",
+      "Request to stop the vehicle from behind"
+    ],
+    answer: 0
   },
   {
     id: 67,
     category: "Technology",
-    question: "What does HTML stand for?",
-    options: ["Hyperlink Text Machine Language", "Home Tool Markup Language", "HyperText Markup Language", "High Text Meta Language"],
-    answer: 2
+    question: "This sign represents:",
+    options: [
+      "Request to stop the vehicle from behind",
+      "Request to pass the vehicle from behind",
+      "Request to stop the vehicle from front",
+      "Request to pass the vehicle from left side"
+    ],
+    answer: 0
   },
   {
     id: 68,
     category: "Technology",
-    question: "Which company developed the Windows operating system?",
-    options: ["Apple", "IBM", "Google", "Microsoft"],
+    question: "This sign represents:",
+    options: [
+      "Request to stop the vehicle from right",
+      "Request to pass the vehicle from behind",
+      "Request to stop the vehicle from left",
+      "To start one side vehicles"
+    ],
     answer: 3
   },
   {
     id: 69,
     category: "Technology",
-    question: "What does WWW stand for?",
-    options: ["World Wide Web", "Wide Web World", "Web Wide World", "World Web Wire"],
-    answer: 0
+    question: "This sign represents:",
+    options: [
+      "Request to stop the vehicle from behind and front",
+      "Request to pass the vehicles coming from right and left side",
+      "Request to stop the vehicles coming from right and left side",
+      "Request to pass the vehicle from behind and front"
+    ],
+    answer: 2
   },
   {
     id: 70,
     category: "Technology",
-    question: "Which language is used to style web pages?",
-    options: ["HTML", "CSS", "SQL", "Python"],
+    question: "This sign represents:",
+    options: [
+      "Request to stop the vehicle from left",
+      "To start vehicles on T-point",
+      "Request to stop the vehicle from right",
+      "Request to stop the vehicles coming from left and pass vehicles from front"
+    ],
     answer: 1
   },
   {
     id: 71,
     category: "Technology",
-    question: "Which of these is a programming language, not a markup language?",
-    options: ["CSS", "HTML", "XML", "JavaScript"],
+    question: "This sign represents:",
+    options: [
+      "To change sign",
+      "Request to stop the vehicle from left",
+      "Request to stop the vehicles coming from left and pass vehicles from front",
+      "To manage vehicles on T-point"
+    ],
     answer: 3
   },
   {
     id: 72,
     category: "Technology",
-    question: "How many bits are there in one byte?",
-    options: ["4", "16", "8", "32"],
-    answer: 2
+    question: "This sign represents:",
+    options: [
+      "To start vehicles approaching from left side",
+      "To start vehicles approaching from right side",
+      "Request to pass the vehicles coming from left and stop vehicles from front",
+      "Request to pass the vehicles coming from right and left side"
+    ],
+    answer: 0
   },
   {
     id: 73,
     category: "Technology",
-    question: "What does USB stand for?",
-    options: ["Unified Serial Board", "Universal System Bus", "User Serial Bridge", "Universal Serial Bus"],
-    answer: 3
+    question: "Over speeding or dangerous driving may:",
+    options: [
+      "Attract a strict warning from the authorities",
+      "Be an offence and be punishable",
+      "Attract other road users",
+      "Reach the destination without delay"
+    ],
+    answer: 1
   },
   {
     id: 74,
     category: "Technology",
-    question: "Who co-founded Apple with Steve Jobs?",
-    options: ["Steve Wozniak", "Bill Gates", "Paul Allen", "Jack Dorsey"],
-    answer: 0
+    question: "The safe way to stop the vehicle:",
+    options: [
+      "Press clutch and then brake",
+      "Press brake and then clutch",
+      "Press clutch and brake simultaneously",
+      "All of the above are correct"
+    ],
+    answer: 1
   },
   {
     id: 75,
     category: "Technology",
-    question: "Which protocol adds encryption to web traffic?",
-    options: ["FTP", "HTTPS", "HTTP", "SMTP"],
-    answer: 1
+    question: "A driver shall drive in one way:",
+    options: [
+      "Only in the direction specified by the sign board",
+      "Reverse direction in emergencies",
+      "Both ways on Sundays",
+      "Not permitted to drive on one ways"
+    ],
+    answer: 0
   },
   {
     id: 76,
     category: "Technology",
-    question: "In binary, what decimal value does 1010 represent?",
-    options: ["8", "12", "10", "5"],
-    answer: 2
+    question: "This sign represents:",
+    options: [
+      "Intends to turn left",
+      "Intends to turn right",
+      "Intends to slow down the vehicle",
+      "Request to stop all other vehicles"
+    ],
+    answer: 0
   },
   {
     id: 77,
     category: "Technology",
-    question: "What does RAM stand for?",
-    options: ["Rapid Access Module", "Read Access Memory", "Runtime Active Memory", "Random Access Memory"],
-    answer: 3
+    question: "This sign represents:",
+    options: [
+      "Intends to go straight",
+      "Intends to slow down the vehicle",
+      "Intends to turn right",
+      "Intends to stop the vehicle"
+    ],
+    answer: 2
   },
   {
     id: 78,
     category: "Technology",
-    question: "Which company leads development of the Android operating system?",
-    options: ["Google", "Samsung", "Nokia", "Sony"],
-    answer: 0
+    question: "This sign represents:",
+    options: [
+      "Request to stop the vehicle coming behind",
+      "Intends to turn right",
+      "Intends to go straight",
+      "Intends to stop the vehicle"
+    ],
+    answer: 3
   },
   {
     id: 79,
-    category: "Technology",
-    question: "In which year was the first iPhone released?",
-    options: ["2005", "2007", "2009", "2011"],
+    category: "Geography",
+    question: "The continuous amber line in the centre of the road means:",
+    options: [
+      "Overtake with caution",
+      "Overtaking prohibited",
+      "Stop with caution",
+      "No parking zone"
+    ],
     answer: 1
   },
   {
     id: 80,
     category: "Technology",
-    question: "What does DNS stand for in networking?",
-    options: ["Data Network Service", "Digital Node System", "Domain Name System", "Direct Name Server"],
+    question: "If you meet an obstruction on your side of the road, you should:",
+    options: [
+      "Use the opposite lane without priority to oncoming traffic",
+      "Accelerate to move quickly",
+      "Give way to oncoming traffic",
+      "Stop the vehicle"
+    ],
     answer: 2
   },
 
@@ -578,10 +698,16 @@ const QUIZ_QUESTIONS = [
   {
     id: 81,
     category: "General Knowledge",
-    question: "How many players from one team are on a football (soccer) pitch?",
-    options: ["11", "10", "9", "12"],
-    answer: 0
+    question: "The white line along the side of the road:",
+    options: [
+      "Means no parking",
+      "Means no overtaking",
+      "Edge of carriageway",
+      "Means no stopping"
+    ],
+    answer: 2
   },
+  // 02/12/2026
   {
     id: 82,
     category: "General Knowledge",
