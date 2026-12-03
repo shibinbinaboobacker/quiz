@@ -608,6 +608,17 @@ strong { font-weight: 700; }
   line-height: 1.4;
 }
 
+.question-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 1.4rem;
+}
+
+.question-image[hidden] {
+  display: none;
+}
+
 .options {
   display: grid;
   gap: 0.7rem;

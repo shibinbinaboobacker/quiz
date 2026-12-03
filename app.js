@@ -347,6 +347,14 @@
     els.qCurrent.textContent = String(state.index + 1);
     els.qTotal.textContent = String(state.questions.length);
     els.questionText.textContent = q.question;
+    els.questionImage.hidden = !sourceQuestion.image;
+    if (sourceQuestion.image) {
+      els.questionImage.src = sourceQuestion.image;
+      els.questionImage.alt = 'Traffic sign';
+    } else {
+      els.questionImage.removeAttribute('src');
+      els.questionImage.alt = '';
+    }
 
     els.options.innerHTML = q.options.map(function (opt, i) {
       const selected = chosen === i;
@@ -582,6 +590,10 @@
     els.qCurrent = $('#q-current');
     els.qTotal = $('#q-total');
     els.questionText = $('#question-text');
+    els.questionImage = $('#question-image');
+    els.questionImage.addEventListener('error', function () {
+      els.questionImage.alt = 'Question image could not be loaded: ' + els.questionImage.getAttribute('src');
+    });
     els.questionCount = $('#question-count');
     els.answeredCount = $('#answered-count');
     els.options = $('#options');

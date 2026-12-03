@@ -14,6 +14,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 2,
+    image: "images/501.png",
     question: "This sign represents",
     options: ["Give way", "Hospital ahead", "Trafficisland ahead", "One way sign"],
     answer: 0
