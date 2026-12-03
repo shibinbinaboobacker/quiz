@@ -1,7 +1,6 @@
 /* ==========================================================================
-   QuizCraft — quiz engine
-   Draws 40 random questions from the 100-question bank, runs a timed test,
-   scores it and renders a full answer review.
+   Driving licence learning test engine
+   Draws random questions, runs the timed test, scores it and renders an answer review.
    ========================================================================== */
 
 (function () {
@@ -9,27 +8,14 @@
 
   /* ------------------------------------------------------------ config */
 
-  const TEST_SIZE = 40;
-  const TEST_SECONDS = 30 * 60;
-  const BEST_KEY = 'quizcraft.best.v1';
+  const TEST_SIZE = 30;
+  const QUESTION_SECONDS = 30;
+  const TEST_SECONDS = TEST_SIZE * QUESTION_SECONDS;
+  const BEST_KEY = 'quizcraft.best.v2';
+  const PREVIOUS_BEST_KEY = 'quizcraft.best.v1';
+  const PREVIOUS_TEST_SIZE = 40;
   const LETTERS = ['A', 'B', 'C', 'D'];
   const RING_CIRCUMFERENCE = 2 * Math.PI * 86; // r = 86 in the SVG
-
-  const CATEGORY_META = {
-    Science: { icon: 'flask', blurb: 'Physics, chemistry, biology and space.' },
-    History: { icon: 'book', blurb: 'World events, leaders and turning points.' },
-    Geography: { icon: 'globe', blurb: 'Capitals, rivers, oceans and landmarks.' },
-    Technology: { icon: 'chip', blurb: 'Computing, the web and digital basics.' },
-    'General Knowledge': { icon: 'spark', blurb: 'Arts, sport, music and everyday facts.' }
-  };
-
-  const ICONS = {
-    flask: '<path d="M9 3h6"></path><path d="M10 3v5.5L5.5 17A2.5 2.5 0 0 0 7.8 21h8.4a2.5 2.5 0 0 0 2.3-4L14 8.5V3"></path><path d="M7 15h10"></path>',
-    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M4 20.5V5.5"></path>',
-    globe: '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"></path>',
-    chip: '<rect x="7" y="7" width="10" height="10" rx="2"></rect><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"></path>',
-    spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path>'
-  };
 
   /* ------------------------------------------------------------ helpers */
 
@@ -63,23 +49,16 @@
     return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
   }
 
-  function iconSvg(name, size) {
-    const s = size || 18;
-    return (
-      '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" ' +
-      'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" ' +
-      'stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.spark) + '</svg>'
-    );
-  }
-
   /* ------------------------------------------------------------ state */
 
   const state = {
     questions: [],
     answers: [],
     index: 0,
-    remaining: TEST_SECONDS,
+    remaining: QUESTION_SECONDS,
     timerId: null,
+    testStartedAt: null,
+    questionStartedAt: null,
     submitted: false,
     result: null,
     best: 0
@@ -92,8 +71,19 @@
   function loadBest() {
     try {
       const raw = window.localStorage.getItem(BEST_KEY);
-      const parsed = raw === null ? 0 : parseInt(raw, 10);
-      state.best = Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+      const previousRaw = raw === null ? window.localStorage.getItem(PREVIOUS_BEST_KEY) : null;
+      const previousBest = previousRaw === null ? 0 : parseInt(previousRaw, 10);
+      const parsed = raw === null
+        ? Math.round(Math.min(PREVIOUS_TEST_SIZE, Math.max(0, previousBest)) * TEST_SIZE / PREVIOUS_TEST_SIZE)
+        : parseInt(raw, 10);
+      state.best = Number.isFinite(parsed) && parsed > 0 ? Math.min(parsed, TEST_SIZE) : 0;
+      if (raw === null && previousRaw !== null) {
+        try {
+          window.localStorage.setItem(BEST_KEY, String(state.best));
+        } catch (err) {
+          /* best score stays in-memory only */
+        }
+      }
     } catch (err) {
       state.best = 0;
     }
@@ -149,31 +139,6 @@
     modalHandler = null;
   }
 
-  /* ------------------------------------------------------------ home screen */
-
-  function renderCategories() {
-    const counts = {};
-    QUIZ_QUESTIONS.forEach(function (q) {
-      counts[q.category] = (counts[q.category] || 0) + 1;
-    });
-
-    const order = ['Science', 'History', 'Geography', 'Technology', 'General Knowledge'];
-    els.catGrid.innerHTML = order
-      .filter(function (name) { return counts[name]; })
-      .map(function (name) {
-        const meta = CATEGORY_META[name] || CATEGORY_META['General Knowledge'];
-        return (
-          '<article class="cat-card">' +
-            '<span class="cat-icon">' + iconSvg(meta.icon, 18) + '</span>' +
-            '<h3>' + escapeHtml(name) + '</h3>' +
-            '<p>' + escapeHtml(meta.blurb) + '</p>' +
-            '<p class="cat-count">' + counts[name] + ' questions</p>' +
-          '</article>'
-        );
-      })
-      .join('');
-  }
-
   function goHome() {
     if (!state.submitted && state.questions.length && answeredCount() > 0) {
       openModal({
@@ -200,20 +165,12 @@
 
   /* ------------------------------------------------------------ question bank browser */
 
-  function renderBank(category) {
-    const list = category && category !== 'all'
-      ? QUIZ_QUESTIONS.filter(function (q) { return q.category === category; })
-      : QUIZ_QUESTIONS.slice();
-
-    els.bankCount.textContent = list.length + ' question' + (list.length === 1 ? '' : 's');
-
-    els.bankList.innerHTML = list.map(function (q, i) {
+  function renderBank() {
+    els.bankList.innerHTML = QUIZ_QUESTIONS.map(function (q) {
       const correctText = q.options[q.answer];
       return (
         '<article class="review-item is-correct">' +
           '<div class="review-top">' +
-            '<span class="review-index">Q' + q.id + '</span>' +
-            '<span class="tag cat">' + escapeHtml(q.category) + '</span>' +
             '<span class="tag correct">Answer ' + LETTERS[q.answer] + '</span>' +
           '</div>' +
           '<p class="review-q">' + escapeHtml(q.question) + '</p>' +
@@ -224,10 +181,6 @@
         '</article>'
       );
     }).join('');
-
-    $$('#bank-filters .chip').forEach(function (chip) {
-      chip.classList.toggle('is-active', (chip.dataset.category || 'all') === (category || 'all'));
-    });
   }
 
   function openBank() {
@@ -243,13 +196,13 @@
           state.answers = [];
           state.submitted = false;
           showScreen('screen-bank');
-          renderBank('all');
+          renderBank();
         }
       });
       return;
     }
     showScreen('screen-bank');
-    renderBank('all');
+    renderBank();
   }
 
   /* ------------------------------------------------------------ test flow */
@@ -262,7 +215,9 @@
     state.questions = shuffle(QUIZ_QUESTIONS).slice(0, TEST_SIZE);
     state.answers = new Array(state.questions.length).fill(null);
     state.index = 0;
-    state.remaining = TEST_SECONDS;
+    state.remaining = QUESTION_SECONDS;
+    state.testStartedAt = Date.now();
+    state.questionStartedAt = null;
     state.submitted = false;
     state.result = null;
 
@@ -281,19 +236,31 @@
 
   function startTimer() {
     stopTimer();
-    const startedAt = Date.now();
-    const startingRemaining = state.remaining;
+    state.questionStartedAt = Date.now();
+    state.remaining = QUESTION_SECONDS;
+    updateTimerDisplay();
 
     state.timerId = window.setInterval(function () {
-      const elapsed = Math.floor((Date.now() - startedAt) / 1000);
-      state.remaining = startingRemaining - elapsed;
+      const now = Date.now();
+      const testElapsed = now - state.testStartedAt;
+      if (testElapsed >= TEST_SECONDS * 1000) {
+        state.remaining = 0;
+        updateTimerDisplay();
+        submitTest(true);
+        return;
+      }
+
+      const questionElapsed = Math.floor((now - state.questionStartedAt) / 1000);
+      state.remaining = Math.max(0, QUESTION_SECONDS - questionElapsed);
       updateTimerDisplay();
 
       if (state.remaining <= 0) {
         stopTimer();
-        state.remaining = 0;
-        updateTimerDisplay();
-        submitTest(true);
+        if (state.index === state.questions.length - 1) {
+          submitTest(true);
+        } else {
+          goTo(state.index + 1);
+        }
       }
     }, 250);
   }
@@ -307,7 +274,7 @@
 
   function updateTimerDisplay() {
     els.timerText.textContent = formatClock(state.remaining);
-    els.timer.classList.toggle('is-low', state.remaining <= 120);
+    els.timer.classList.toggle('is-low', state.remaining <= 10);
   }
 
   function buildNavigator() {
@@ -333,7 +300,6 @@
 
     els.qCurrent.textContent = String(state.index + 1);
     els.qTotal.textContent = String(state.questions.length);
-    els.qCategory.textContent = q.category;
     els.questionText.textContent = q.question;
 
     els.options.innerHTML = q.options.map(function (opt, i) {
@@ -374,8 +340,10 @@
 
   function goTo(index) {
     if (index < 0 || index >= state.questions.length) return;
+    if (index === state.index) return;
     state.index = index;
     renderQuestion();
+    if (!state.submitted && state.testStartedAt !== null) startTimer();
   }
 
   function updateProgress() {
@@ -415,7 +383,7 @@
       wrong: wrong,
       blank: blank,
       total: details.length,
-      timeUsed: TEST_SECONDS - Math.max(0, state.remaining),
+      timeUsed: Math.min(TEST_SECONDS, Math.floor((Date.now() - state.testStartedAt) / 1000)),
       autoSubmitted: !!auto
     };
 
@@ -456,7 +424,7 @@
       (r.autoSubmitted ? 'Time expired' : 'Result');
 
     els.resultSummary.textContent = r.autoSubmitted
-      ? 'Time ran out, so your answers were submitted automatically. You scored ' + r.correct + ' out of ' + r.total + '.'
+      ? 'The time limit was reached, so your answers were submitted automatically. You scored ' + r.correct + ' out of ' + r.total + '.'
       : 'You answered ' + answered + ' of ' + r.total + ' questions and scored ' + r.correct + '. Review the answers to see what to revisit.';
 
     // score ring
@@ -468,26 +436,6 @@
       els.ringFg.style.strokeDashoffset = String(offset);
     });
 
-    // category breakdown
-    const byCat = {};
-    r.details.forEach(function (d) {
-      const name = d.question.category;
-      if (!byCat[name]) byCat[name] = { correct: 0, total: 0 };
-      byCat[name].total += 1;
-      if (d.status === 'correct') byCat[name].correct += 1;
-    });
-
-    els.breakdown.innerHTML = Object.keys(byCat).map(function (name) {
-      const c = byCat[name];
-      const pct = Math.round((c.correct / c.total) * 100);
-      return (
-        '<div class="bd-row">' +
-          '<span class="bd-name">' + escapeHtml(name) + '</span>' +
-          '<span class="bd-track"><span class="bd-fill" style="width:' + pct + '%"></span></span>' +
-          '<span class="bd-score">' + c.correct + '/' + c.total + '</span>' +
-        '</div>'
-      );
-    }).join('');
   }
 
   /* ------------------------------------------------------------ review */
@@ -525,7 +473,6 @@
           '<div class="review-top">' +
             '<span class="review-index">Question ' + position + '</span>' +
             '<span class="tag ' + d.status + '">' + statusLabel + '</span>' +
-            '<span class="tag cat">' + escapeHtml(q.category) + '</span>' +
           '</div>' +
           '<p class="review-q">' + escapeHtml(q.question) + '</p>' +
           '<dl class="review-answers">' +
@@ -540,13 +487,11 @@
   /* ------------------------------------------------------------ wiring */
 
   function cacheElements() {
-    els.catGrid = $('#cat-grid');
     els.bestBox = $('#best-score-box');
     els.bestValue = $('#best-score-value');
 
     els.qCurrent = $('#q-current');
     els.qTotal = $('#q-total');
-    els.qCategory = $('#q-category');
     els.questionText = $('#question-text');
     els.questionCount = $('#question-count');
     els.answeredCount = $('#answered-count');
@@ -571,13 +516,11 @@
     els.resultSummary = $('#result-summary');
     els.resultVerdictPill = $('#result-verdict-pill');
     els.ringFg = $('#ring-fg');
-    els.breakdown = $('#breakdown');
 
     els.reviewList = $('#review-list');
     els.reviewSummary = $('#review-summary');
 
     els.bankList = $('#bank-list');
-    els.bankCount = $('#bank-count');
 
     els.modal = $('#modal');
     els.modalTitle = $('#modal-title');
@@ -675,12 +618,6 @@
       });
     });
 
-    $$('#bank-filters .chip').forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        renderBank(chip.dataset.category);
-      });
-    });
-
     els.modalCancel.addEventListener('click', closeModal);
     els.modalConfirm.addEventListener('click', function () {
       const handler = modalHandler;
@@ -756,7 +693,7 @@
       startTest();
     } else if (view === 'bank') {
       showScreen('screen-bank');
-      renderBank('all');
+      renderBank();
     } else if (view === 'result' && state.result) {
       renderResults();
       showScreen('screen-result');
@@ -775,7 +712,6 @@
 
     loadBest();
     renderBest();
-    renderCategories();
     bindEvents();
     applyHash();
 

@@ -1136,7 +1136,7 @@ const QUIZ_QUESTIONS = [
   {
     id: 129,
     category: "General Knowledge",
-    question: "On a _____ when vehicles approach from the opposite side, the driver travelling downhill shall:"
+    question: "On a _____ when vehicles approach from the opposite side, the driver travelling downhill shall:",
     options: ["Drive fast before the opposite vehicle enters.", "Switch on the headlights and take away.", "Give preference to the vehicles going down.", "Give preference to the vehicles going up."],
     answer: 3
   },
@@ -1382,7 +1382,7 @@ const QUIZ_QUESTIONS = [
     id: 164,
     category: "General Knowledge",
     question: "Minimum age for getting a licence to drive a motorcycle without gear:",
-    options: ["18 years.", "21 years.", "16 years.", "17 years."]
+    options: ["18 years.", "21 years.", "16 years.", "17 years."],
     answer: 0
   },
   {
