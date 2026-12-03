@@ -1,31 +1,37 @@
 # Driving Licence Learning Test
 
 A self-contained driving licence practice website built with plain **HTML, CSS and JavaScript**
-(no build step, no backend). Each test serves 30 random questions, with 4 options and 1 correct
-answer per question.
+(no build step, no backend). Each test serves 30 random questions with the option counts and
+correct answers supplied for the selected language.
 
 ## 🎯 Project Overview
 
-Visitors start a test, answer 30 questions drawn at random from the complete question bank,
-and get an instant score with a full answer review. Each question has a 30-second countdown;
-the test ends after 15 minutes at most. Everything runs in the browser and needs no server.
+Visitors choose English or Malayalam, then answer 30 questions drawn at random from the complete
+question bank. Each question has a 30-second countdown. Three mistakes end the test as failed;
+finishing with fewer mistakes passes. The test ends after 15 minutes at most.
 
 ## ✨ Features (implemented)
 
-1. **Question bank** — each question has 4 options and 1 correct answer.
+1. **Question bank** — the English bank has 4 options per question; Malayalam uses the supplied
+   option data and correct answer for each matching question ID.
 2. **30-question tests** — every attempt shuffles the complete bank and deals a fresh random set.
-3. **Timed test** — a separate 30-second countdown for each question; automatically advances when
+3. **Language selection** — choose English or the supplied Malayalam question data before each test.
+4. **Timed test** — a separate 30-second countdown for each question; automatically advances when
    time runs out and ends after 15 minutes at most.
-4. **Free navigation** — jump between questions with Previous / Next or the 5-column question navigator grid.
-5. **Change or clear answers** — before submitting, every answer can be changed or cleared.
-6. **Progress tracking** — answered count, progress bar and a live percentage in the sidebar.
-7. **Instant scoring** — score ring, percentage, grade label, correct / wrong / unanswered tiles.
-8. **Full answer review** — every question with your answer and the correct answer, filterable by All / Wrong / Unanswered / Correct.
-9. **Question bank browser** — browse the questions and their correct answers.
-10. **Personal best** — best score saved in `localStorage` and shown on the home screen.
-11. **Keyboard support** — `1`–`4` select an option, `←` / `→` move between questions.
-12. **Confirm dialogs** — warns before submitting with unanswered questions or leaving an attempt.
-13. **Responsive + accessible** — mobile-first layout, semantic landmarks, ARIA roles on options and navigator, skip link, visible focus states, reduced-motion support.
+5. **Mistake limit** — incorrect answers, skips and timeouts count as mistakes; the third ends the
+   test as failed.
+6. **Answer feedback** — shows whether an answer is correct and displays the correct option.
+7. **Live score** — correct-answer and mistake totals update as the test progresses.
+8. **Free navigation** — jump between questions with Previous / Next or the 5-column question navigator grid.
+9. **Change or clear answers** — before submitting, every answer can be changed or cleared.
+10. **Progress tracking** — answered count, progress bar and a live percentage in the sidebar.
+11. **Instant scoring** — score ring, percentage, pass/fail result, correct / wrong / unanswered tiles.
+12. **Full answer review** — every question with your answer and the correct answer, filterable by All / Wrong / Unanswered / Correct.
+13. **Question bank browser** — browse the questions and their correct answers.
+14. **Personal best** — best score saved in `localStorage` and shown on the home screen.
+15. **Keyboard support** — `1`–`4` select an option, `←` / `→` move between questions.
+16. **Confirm dialogs** — warns before submitting with unanswered questions or leaving an attempt.
+17. **Responsive + accessible** — mobile-first layout, semantic landmarks, ARIA roles on options and navigator, skip link, visible focus states, reduced-motion support.
 
 ## 📁 Project Structure
 
@@ -33,6 +39,7 @@ the test ends after 15 minutes at most. Everything runs in the browser and needs
 ├── index.html          # Home, quiz, result, review and question bank screens
 ├── style.css           # Design system + responsive layout
 ├── questions.js        # QUIZ_QUESTIONS — question data
+├── malayalam-questions.js # Malayalam question data matched by question ID
 ├── app.js              # Quiz engine: random draw, timers, scoring and review
 ├── main.js             # Unlinked legacy Legal Advisory script
 └── README.md
@@ -44,26 +51,29 @@ the test ends after 15 minutes at most. Everything runs in the browser and needs
 
 ```js
 {
-  id: 1,                              // unique question identifier
-  question: "What is the chemical symbol for gold?",
-  options: ["Au", "Ag", "Gd", "Go"],  // 4 options
-  answer: 0                           // 0-based index of the correct option (here: "Au")
+  id: 2,                              // unique question identifier
+  question: "This sign represents",
+  options: ["Give way", "Hospital ahead", "Trafficisland ahead", "One way sign"],
+  answer: 0                           // 0-based index of the correct option (here: "Give way")
 }
 ```
 
 `answer` is the **0-based index** into `options` — `0` = A, `1` = B, `2` = C, `3` = D.
 
-To add or edit questions, edit `questions.js` only. Keep `id` values unique and keep
-exactly 4 options with one valid `answer` index.
+To add or edit English questions, edit `questions.js` and keep `id` values unique, with 4 options
+and one valid `answer` index. The separate Malayalam file uses the same IDs and stores the
+supplied Malayalam option order and correct answer indexes independently; the English question
+bank is not modified.
 
 ## ⚙️ How It Works
 
 - **Draw** — `shuffle(QUIZ_QUESTIONS).slice(0, 30)` picks the questions from the entire array; option order is
   fixed per question so the bank stays authoritative.
 - **Answer** — selecting an option stores its index in `state.answers`; only the final
-  selection counts.
+  selection counts. Feedback and correct-answer text use the selected language.
 - **Score** — each answered question is `correct` or `wrong`; unset ones are `blank`.
-  Score = correct out of 30. Accuracy = correct ÷ answered.
+  Three incorrect answers, skips or timeouts end the test as failed. Completion with fewer
+  than three mistakes passes.
 - **Timer** — each question gets 30 seconds; expiry leaves an unanswered question blank and
   advances automatically. A 15-minute overall limit prevents navigation from extending the test.
 - **Persistence** — only the personal best score is stored (`localStorage` key
@@ -105,10 +115,11 @@ Add a query string or hash to open a screen directly:
 ## 📊 Screens
 
 1. **Home** — headline, start / browse buttons, key test settings and "How it works".
-2. **Quiz** — question card, 4 options, Previous / Clear / Next, timer, navigator, Submit.
-3. **Result** — score ring, grade and tiles (correct / wrong / unanswered).
-4. **Review** — every question with your answer vs. the correct answer, with status filters.
-5. **Question bank** — browse the questions and answers.
+2. **Language selection** — choose English or Malayalam.
+3. **Quiz** — question card, answer feedback, live score, timer, navigator and Submit.
+4. **Result** — pass/fail verdict, score ring and tiles (correct / wrong / unanswered).
+5. **Review** — every question with your answer vs. the correct answer, with status filters.
+6. **Question bank** — browse the questions and answers.
 
 ## 💾 Data & Storage
 

@@ -16,6 +16,9 @@
   const PREVIOUS_TEST_SIZE = 40;
   const LETTERS = ['A', 'B', 'C', 'D'];
   const RING_CIRCUMFERENCE = 2 * Math.PI * 86; // r = 86 in the SVG
+  const MALAYALAM_BY_ID = typeof MALAYALAM_QUESTIONS !== 'undefined' && Array.isArray(MALAYALAM_QUESTIONS)
+    ? new Map(MALAYALAM_QUESTIONS.map(function (question) { return [question.id, question]; }))
+    : new Map();
 
   /* ------------------------------------------------------------ helpers */
 
@@ -59,6 +62,9 @@
     timerId: null,
     testStartedAt: null,
     questionStartedAt: null,
+    language: 'en',
+    mistakes: [],
+    mistakeCount: 0,
     submitted: false,
     result: null,
     best: 0
@@ -139,6 +145,50 @@
     modalHandler = null;
   }
 
+  function showLanguageSelection() {
+    stopTimer();
+    state.questions = [];
+    state.answers = [];
+    state.mistakes = [];
+    state.mistakeCount = 0;
+    state.index = 0;
+    state.testStartedAt = null;
+    state.submitted = false;
+    state.result = null;
+    closeModal();
+    showScreen('screen-language');
+  }
+
+  function getLocalizedQuestion(question) {
+    if (state.language === 'ml') {
+      const translated = MALAYALAM_BY_ID.get(question.id);
+      if (!translated) {
+        throw new Error('Malayalam question is missing for ID ' + question.id);
+      }
+      return translated;
+    }
+    return question;
+  }
+
+  function allQuestionsHandled() {
+    return state.questions.every(function (question, index) {
+      return state.answers[index] !== null || state.mistakes[index];
+    });
+  }
+
+  function hasCompleteMalayalamBank() {
+    return MALAYALAM_BY_ID.size === QUIZ_QUESTIONS.length && QUIZ_QUESTIONS.every(function (question) {
+      const translated = MALAYALAM_BY_ID.get(question.id);
+      return translated &&
+        typeof translated.question === 'string' &&
+        Array.isArray(translated.options) &&
+        translated.options.length > 0 &&
+        Number.isInteger(translated.answer) &&
+        translated.answer >= 0 &&
+        translated.answer < translated.options.length;
+    });
+  }
+
   function goHome() {
     if (!state.submitted && state.questions.length && answeredCount() > 0) {
       openModal({
@@ -166,7 +216,8 @@
   /* ------------------------------------------------------------ question bank browser */
 
   function renderBank() {
-    els.bankList.innerHTML = QUIZ_QUESTIONS.map(function (q) {
+    els.bankList.innerHTML = QUIZ_QUESTIONS.map(function (sourceQuestion) {
+      const q = getLocalizedQuestion(sourceQuestion);
       const correctText = q.options[q.answer];
       return (
         '<article class="review-item is-correct">' +
@@ -211,9 +262,13 @@
     return state.answers.filter(function (a) { return a !== null && a !== undefined; }).length;
   }
 
-  function startTest() {
+  function startTest(language) {
+    state.language = language;
+    document.documentElement.lang = language === 'ml' ? 'ml' : 'en';
     state.questions = shuffle(QUIZ_QUESTIONS).slice(0, TEST_SIZE);
     state.answers = new Array(state.questions.length).fill(null);
+    state.mistakes = new Array(state.questions.length).fill(false);
+    state.mistakeCount = 0;
     state.index = 0;
     state.remaining = QUESTION_SECONDS;
     state.testStartedAt = Date.now();
@@ -246,7 +301,8 @@
       if (testElapsed >= TEST_SECONDS * 1000) {
         state.remaining = 0;
         updateTimerDisplay();
-        submitTest(true);
+        if (state.answers[state.index] === null) recordMistake(state.index);
+        finishTest(true, allQuestionsHandled());
         return;
       }
 
@@ -256,8 +312,12 @@
 
       if (state.remaining <= 0) {
         stopTimer();
+        if (state.answers[state.index] === null && recordMistake(state.index)) {
+          finishTest(true, false);
+          return;
+        }
         if (state.index === state.questions.length - 1) {
-          submitTest(true);
+          finishTest(true, allQuestionsHandled());
         } else {
           goTo(state.index + 1);
         }
@@ -293,8 +353,9 @@
   }
 
   function renderQuestion() {
-    const q = state.questions[state.index];
-    if (!q) return;
+    const sourceQuestion = state.questions[state.index];
+    if (!sourceQuestion) return;
+    const q = getLocalizedQuestion(sourceQuestion);
 
     const chosen = state.answers[state.index];
 
@@ -324,23 +385,69 @@
 
     syncNavigator();
     updateProgress();
+    updateAnswerFeedback();
+    updateLiveScore();
+  }
+
+  function updateAnswerFeedback() {
+    const answer = state.answers[state.index];
+    if (answer === null || answer === undefined) {
+      els.answerFeedback.hidden = true;
+      els.answerFeedback.textContent = '';
+      els.answerFeedback.className = 'answer-feedback';
+      return;
+    }
+
+    const question = getLocalizedQuestion(state.questions[state.index]);
+    const isCorrect = answer === question.answer;
+    els.answerFeedback.hidden = false;
+    els.answerFeedback.className = 'answer-feedback ' + (isCorrect ? 'is-correct' : 'is-wrong');
+    els.answerFeedback.textContent = isCorrect
+      ? 'Correct!'
+      : 'Wrong! Correct answer: ' + question.options[question.answer];
+  }
+
+  function updateLiveScore() {
+    const correct = state.answers.reduce(function (count, answer, index) {
+      if (answer === null || answer === undefined) return count;
+      return answer === getLocalizedQuestion(state.questions[index]).answer ? count + 1 : count;
+    }, 0);
+    els.liveCorrectCount.textContent = String(correct);
+    els.liveWrongCount.textContent = String(state.mistakeCount);
   }
 
   function selectOption(i) {
     if (state.submitted) return;
+    const question = getLocalizedQuestion(state.questions[state.index]);
     state.answers[state.index] = i;
-    $$('#options .option').forEach(function (btn) {
-      const isSel = Number(btn.dataset.option) === i;
-      btn.classList.toggle('is-selected', isSel);
-      btn.setAttribute('aria-checked', isSel ? 'true' : 'false');
-    });
-    syncNavigator();
-    updateProgress();
+    renderQuestion();
+    if (i !== question.answer && recordMistake(state.index)) {
+      finishTest(false, false);
+    }
+  }
+
+  function recordMistake(index) {
+    if (state.mistakes[index]) return false;
+    state.mistakes[index] = true;
+    state.mistakeCount += 1;
+    updateLiveScore();
+    return state.mistakeCount >= 3;
   }
 
   function goTo(index) {
     if (index < 0 || index >= state.questions.length) return;
     if (index === state.index) return;
+    if (index > state.index) {
+      for (let skipped = state.index; skipped < index; skipped += 1) {
+        if (state.answers[skipped] === null && recordMistake(skipped)) {
+          finishTest(false, false);
+          return;
+        }
+      }
+    } else if (state.answers[state.index] === null && recordMistake(state.index)) {
+      finishTest(false, false);
+      return;
+    }
     state.index = index;
     renderQuestion();
     if (!state.submitted && state.testStartedAt !== null) startTimer();
@@ -359,8 +466,13 @@
 
   /* ------------------------------------------------------------ submit + results */
 
-  function submitTest(auto) {
+  function finishTest(auto, completed) {
     if (state.submitted) return;
+    if (completed) {
+      for (let i = 0; i < state.questions.length; i += 1) {
+        if (state.answers[i] === null && !state.mistakes[i] && recordMistake(i)) break;
+      }
+    }
     stopTimer();
     state.submitted = true;
 
@@ -368,7 +480,7 @@
       const given = state.answers[i];
       let status = 'blank';
       if (given !== null) {
-        status = given === q.answer ? 'correct' : 'wrong';
+        status = given === getLocalizedQuestion(q).answer ? 'correct' : 'wrong';
       }
       return { question: q, given: given, status: status };
     });
@@ -384,7 +496,10 @@
       blank: blank,
       total: details.length,
       timeUsed: Math.min(TEST_SECONDS, Math.floor((Date.now() - state.testStartedAt) / 1000)),
-      autoSubmitted: !!auto
+      autoSubmitted: !!auto,
+      completed: !!completed,
+      passed: !!completed && state.mistakeCount < 3,
+      mistakes: state.mistakeCount
     };
 
     saveBest(correct);
@@ -420,12 +535,16 @@
     els.scoreGrade.textContent = grade.label;
     els.scoreGrade.style.color = grade.ring;
 
-    els.resultVerdictPill.innerHTML = '<span class="dot" aria-hidden="true"></span>' +
-      (r.autoSubmitted ? 'Time expired' : 'Result');
-
-    els.resultSummary.textContent = r.autoSubmitted
-      ? 'The time limit was reached, so your answers were submitted automatically. You scored ' + r.correct + ' out of ' + r.total + '.'
-      : 'You answered ' + answered + ' of ' + r.total + ' questions and scored ' + r.correct + '. Review the answers to see what to revisit.';
+    els.resultTitle.textContent = r.passed ? 'PASSED' : 'FAILED';
+    els.resultVerdictPill.classList.toggle('is-failed', !r.passed);
+    els.resultVerdictPill.innerHTML = '<span class="dot" aria-hidden="true"></span>' + (r.passed ? 'PASSED' : 'FAILED');
+    els.resultSummary.textContent = r.passed
+      ? 'You completed all ' + r.total + ' questions with ' + r.mistakes + ' mistakes.'
+      : r.mistakes >= 3
+        ? 'You reached 3 mistakes. The test ended.'
+        : r.autoSubmitted
+          ? 'The test time limit ended before all questions were completed.'
+          : 'The test ended before all questions were completed.';
 
     // score ring
     const offset = RING_CIRCUMFERENCE * (1 - r.correct / r.total);
@@ -462,8 +581,9 @@
     }
 
     els.reviewList.innerHTML = items.map(function (d) {
-      const q = d.question;
-      const position = state.questions.indexOf(q) + 1;
+      const sourceQuestion = d.question;
+      const q = getLocalizedQuestion(sourceQuestion);
+      const position = state.questions.indexOf(sourceQuestion) + 1;
       const statusLabel = d.status === 'correct' ? 'Correct' : d.status === 'wrong' ? 'Wrong' : 'Unanswered';
       const givenText = d.given === null ? 'Not answered' : LETTERS[d.given] + '. ' + q.options[d.given];
       const correctText = LETTERS[q.answer] + '. ' + q.options[q.answer];
@@ -487,6 +607,8 @@
   /* ------------------------------------------------------------ wiring */
 
   function cacheElements() {
+    els.languageMalayalamButton = $('#language-ml-btn');
+    els.languageError = $('#language-error');
     els.bestBox = $('#best-score-box');
     els.bestValue = $('#best-score-value');
 
@@ -504,7 +626,11 @@
     els.prevBtn = $('#prev-btn');
     els.nextBtn = $('#next-btn');
     els.clearBtn = $('#clear-btn');
+    els.answerFeedback = $('#answer-feedback');
+    els.liveCorrectCount = $('#live-correct-count');
+    els.liveWrongCount = $('#live-wrong-count');
 
+    els.resultTitle = $('#result-title');
     els.scorePercent = $('#score-percent');
     els.scoreFraction = $('#score-fraction');
     els.tileCorrect = $('#tile-correct');
@@ -530,14 +656,17 @@
   }
 
   function bindEvents() {
-    $('#start-test-btn').addEventListener('click', startTest);
-    $('#nav-start').addEventListener('click', startTest);
-    $('#retry-btn').addEventListener('click', startTest);
-    $('#review-retry-btn').addEventListener('click', startTest);
+    $('#start-test-btn').addEventListener('click', showLanguageSelection);
+    $('#nav-start').addEventListener('click', showLanguageSelection);
+    $('#retry-btn').addEventListener('click', showLanguageSelection);
+    $('#review-retry-btn').addEventListener('click', showLanguageSelection);
 
     $('#browse-all-btn').addEventListener('click', openBank);
     $('#nav-browse-all').addEventListener('click', openBank);
-    $('#bank-start-btn').addEventListener('click', startTest);
+    $('#bank-start-btn').addEventListener('click', showLanguageSelection);
+    $('#language-en-btn').addEventListener('click', function () { startTest('en'); });
+    els.languageMalayalamButton.addEventListener('click', function () { startTest('ml'); });
+    $('#language-back-btn').addEventListener('click', goHome);
 
     $$('[data-home]').forEach(function (btn) {
       btn.addEventListener('click', function (evt) {
@@ -565,6 +694,10 @@
 
     els.nextBtn.addEventListener('click', function () {
       if (state.index === state.questions.length - 1) {
+        if (state.answers[state.index] === null && recordMistake(state.index)) {
+          finishTest(false, false);
+          return;
+        }
         requestSubmit();
       } else {
         goTo(state.index + 1);
@@ -642,7 +775,7 @@
       if (/^[1-4]$/.test(evt.key)) {
         evt.preventDefault();
         const index = Number(evt.key) - 1;
-        if (index < state.questions[state.index].options.length) selectOption(index);
+        if (index < getLocalizedQuestion(state.questions[state.index]).options.length) selectOption(index);
       } else if (evt.key === 'ArrowLeft') {
         evt.preventDefault();
         goTo(state.index - 1);
@@ -658,10 +791,10 @@
     if (blank > 0) {
       openModal({
         title: 'Submit with ' + blank + ' unanswered?',
-        text: 'Unanswered questions are scored as incorrect. You can go back and finish them first.',
+        text: 'Each unanswered question counts as a mistake. You can go back and finish them first.',
         confirmLabel: 'Submit anyway',
         cancelLabel: 'Keep answering',
-        onConfirm: function () { submitTest(false); }
+        onConfirm: function () { finishTest(false, true); }
       });
     } else {
       openModal({
@@ -669,7 +802,7 @@
         text: 'All ' + state.questions.length + ' questions are answered. You cannot change answers after submitting.',
         confirmLabel: 'Submit',
         cancelLabel: 'Keep going',
-        onConfirm: function () { submitTest(false); }
+        onConfirm: function () { finishTest(false, true); }
       });
     }
   }
@@ -690,7 +823,7 @@
     }
 
     if (view === 'quiz') {
-      startTest();
+      showLanguageSelection();
     } else if (view === 'bank') {
       showScreen('screen-bank');
       renderBank();
@@ -708,6 +841,13 @@
     if (typeof QUIZ_QUESTIONS === 'undefined' || !Array.isArray(QUIZ_QUESTIONS) || QUIZ_QUESTIONS.length === 0) {
       els.questionText.textContent = 'Question bank failed to load.';
       return;
+    }
+
+    if (!hasCompleteMalayalamBank()) {
+      els.languageMalayalamButton.disabled = true;
+      els.languageError.hidden = false;
+      els.languageError.textContent = 'Malayalam questions could not be loaded. Please choose English.';
+      console.error('Malayalam question bank is incomplete or invalid.');
     }
 
     loadBest();

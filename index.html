@@ -74,7 +74,7 @@
               </div>
               <div class="stat">
                 <dt>Options each</dt>
-                <dd>4</dd>
+                <dd>3–4</dd>
               </div>
               <div class="stat">
                 <dt>Test duration</dt>
@@ -118,6 +118,22 @@
 
     </section>
 
+    <!-- ================= Language selection screen ================= -->
+    <section class="screen" id="screen-language" aria-labelledby="language-title">
+      <div class="shell language-wrap">
+        <div class="question-card language-card">
+          <h1 id="language-title">Select Your Language</h1>
+          <p class="lede">Choose the language for your test questions.</p>
+          <div class="language-actions" role="group" aria-labelledby="language-title">
+            <button type="button" class="solid-btn large" id="language-en-btn">English</button>
+            <button type="button" class="outline-btn large" id="language-ml-btn">Malayalam</button>
+          </div>
+          <p class="language-error" id="language-error" role="status" hidden></p>
+          <button type="button" class="text-btn" id="language-back-btn">Back to home</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= Quiz screen ================= -->
     <section class="screen" id="screen-quiz" aria-labelledby="quiz-title">
       <div class="shell quiz-layout">
@@ -143,6 +159,7 @@
             <h3 class="question-text" id="question-text">Loading question&hellip;</h3>
 
             <div class="options" id="options" role="radiogroup" aria-labelledby="question-text"><!-- injected --></div>
+            <p class="answer-feedback" id="answer-feedback" role="status" aria-live="polite" hidden></p>
 
             <div class="question-actions">
               <button type="button" class="outline-btn" id="prev-btn">
@@ -166,6 +183,16 @@
 
         <aside class="quiz-side" aria-labelledby="nav-title">
           <div class="side-card">
+            <div class="live-score" aria-label="Live score">
+              <div class="live-score-item live-score-wrong">
+                <span>Incorrect</span>
+                <strong id="live-wrong-count">0</strong>
+              </div>
+              <div class="live-score-item live-score-correct">
+                <span>Correct</span>
+                <strong id="live-correct-count">0</strong>
+              </div>
+            </div>
             <h3 id="nav-title">Question navigator</h3>
             <div class="nav-grid" id="nav-grid"><!-- injected --></div>
             <ul class="nav-legend">
@@ -293,6 +320,7 @@
   </div>
 
   <script src="questions.js"></script>
+  <script src="malayalam-questions.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
