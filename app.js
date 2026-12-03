@@ -63,7 +63,8 @@
     testStartedAt: null,
     questionStartedAt: null,
     language: 'en',
-    mistakes: [],
+    processed: [],
+    correctCount: 0,
     mistakeCount: 0,
     submitted: false,
     result: null,
@@ -149,7 +150,8 @@
     stopTimer();
     state.questions = [];
     state.answers = [];
-    state.mistakes = [];
+    state.processed = [];
+    state.correctCount = 0;
     state.mistakeCount = 0;
     state.index = 0;
     state.testStartedAt = null;
@@ -171,9 +173,7 @@
   }
 
   function allQuestionsHandled() {
-    return state.questions.every(function (question, index) {
-      return state.answers[index] !== null || state.mistakes[index];
-    });
+    return state.processed.every(function (processed) { return processed; });
   }
 
   function hasCompleteMalayalamBank() {
@@ -267,7 +267,8 @@
     document.documentElement.lang = language === 'ml' ? 'ml' : 'en';
     state.questions = shuffle(QUIZ_QUESTIONS).slice(0, TEST_SIZE);
     state.answers = new Array(state.questions.length).fill(null);
-    state.mistakes = new Array(state.questions.length).fill(false);
+    state.processed = new Array(state.questions.length).fill(false);
+    state.correctCount = 0;
     state.mistakeCount = 0;
     state.index = 0;
     state.remaining = QUESTION_SECONDS;
@@ -280,7 +281,6 @@
     els.modal.hidden = true;
     document.body.classList.remove('modal-open');
 
-    buildNavigator();
     renderQuestion();
     updateProgress();
     updateTimerDisplay();
@@ -301,7 +301,9 @@
       if (testElapsed >= TEST_SECONDS * 1000) {
         state.remaining = 0;
         updateTimerDisplay();
-        if (state.answers[state.index] === null) recordMistake(state.index);
+        if (state.answers[state.index] === null && !state.processed[state.index]) {
+          gradeQuestion(state.index);
+        }
         finishTest(true, allQuestionsHandled());
         return;
       }
@@ -311,15 +313,13 @@
       updateTimerDisplay();
 
       if (state.remaining <= 0) {
-        stopTimer();
-        if (state.answers[state.index] === null && recordMistake(state.index)) {
-          finishTest(true, false);
-          return;
-        }
-        if (state.index === state.questions.length - 1) {
-          finishTest(true, allQuestionsHandled());
-        } else {
-          goTo(state.index + 1);
+        if (state.answers[state.index] === null) {
+          stopTimer();
+          if (gradeQuestion(state.index)) {
+            finishTest(true, false);
+            return;
+          }
+          advanceQuestion(true);
         }
       }
     }, 250);
@@ -335,21 +335,6 @@
   function updateTimerDisplay() {
     els.timerText.textContent = formatClock(state.remaining);
     els.timer.classList.toggle('is-low', state.remaining <= 10);
-  }
-
-  function buildNavigator() {
-    els.navGrid.innerHTML = state.questions.map(function (q, i) {
-      return '<button type="button" data-jump="' + i + '" aria-label="Go to question ' + (i + 1) + '">' + (i + 1) + '</button>';
-    }).join('');
-  }
-
-  function syncNavigator() {
-    $$('#nav-grid button').forEach(function (btn) {
-      const i = Number(btn.dataset.jump);
-      btn.classList.toggle('answered', state.answers[i] !== null);
-      btn.classList.toggle('current', i === state.index);
-      btn.setAttribute('aria-current', i === state.index ? 'true' : 'false');
-    });
   }
 
   function renderQuestion() {
@@ -375,7 +360,6 @@
       );
     }).join('');
 
-    els.prevBtn.disabled = state.index === 0;
     els.nextBtn.textContent = state.index === state.questions.length - 1 ? 'Review & submit' : 'Next';
     if (state.index === state.questions.length - 1) {
       els.nextBtn.innerHTML = 'Review &amp; submit';
@@ -383,74 +367,58 @@
       els.nextBtn.innerHTML = 'Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>';
     }
 
-    syncNavigator();
     updateProgress();
-    updateAnswerFeedback();
     updateLiveScore();
   }
 
-  function updateAnswerFeedback() {
-    const answer = state.answers[state.index];
-    if (answer === null || answer === undefined) {
-      els.answerFeedback.hidden = true;
-      els.answerFeedback.textContent = '';
-      els.answerFeedback.className = 'answer-feedback';
-      return;
-    }
-
-    const question = getLocalizedQuestion(state.questions[state.index]);
-    const isCorrect = answer === question.answer;
-    els.answerFeedback.hidden = false;
-    els.answerFeedback.className = 'answer-feedback ' + (isCorrect ? 'is-correct' : 'is-wrong');
-    els.answerFeedback.textContent = isCorrect
-      ? 'Correct!'
-      : 'Wrong! Correct answer: ' + question.options[question.answer];
-  }
-
   function updateLiveScore() {
-    const correct = state.answers.reduce(function (count, answer, index) {
-      if (answer === null || answer === undefined) return count;
-      return answer === getLocalizedQuestion(state.questions[index]).answer ? count + 1 : count;
-    }, 0);
-    els.liveCorrectCount.textContent = String(correct);
+    els.liveCorrectCount.textContent = String(state.correctCount);
     els.liveWrongCount.textContent = String(state.mistakeCount);
   }
 
   function selectOption(i) {
-    if (state.submitted) return;
-    const question = getLocalizedQuestion(state.questions[state.index]);
+    if (state.submitted || state.processed[state.index]) return;
     state.answers[state.index] = i;
     renderQuestion();
-    if (i !== question.answer && recordMistake(state.index)) {
-      finishTest(false, false);
-    }
   }
 
-  function recordMistake(index) {
-    if (state.mistakes[index]) return false;
-    state.mistakes[index] = true;
-    state.mistakeCount += 1;
+  function gradeQuestion(index) {
+    if (state.processed[index]) return false;
+    state.processed[index] = true;
+
+    const answer = state.answers[index];
+    if (answer !== null && answer === getLocalizedQuestion(state.questions[index]).answer) {
+      state.correctCount += 1;
+    } else {
+      state.mistakeCount += 1;
+    }
+
     updateLiveScore();
     return state.mistakeCount >= 3;
   }
 
-  function goTo(index) {
-    if (index < 0 || index >= state.questions.length) return;
-    if (index === state.index) return;
-    if (index > state.index) {
-      for (let skipped = state.index; skipped < index; skipped += 1) {
-        if (state.answers[skipped] === null && recordMistake(skipped)) {
-          finishTest(false, false);
-          return;
-        }
-      }
-    } else if (state.answers[state.index] === null && recordMistake(state.index)) {
+  function advanceQuestion(autoAdvance) {
+    if (state.index === state.questions.length - 1) {
+      finishTest(!!autoAdvance, allQuestionsHandled());
+      return;
+    }
+
+    state.index += 1;
+    renderQuestion();
+    startTimer();
+  }
+
+  function nextQuestion() {
+    if (state.submitted) return;
+    if (gradeQuestion(state.index)) {
       finishTest(false, false);
       return;
     }
-    state.index = index;
-    renderQuestion();
-    if (!state.submitted && state.testStartedAt !== null) startTimer();
+    if (state.index === state.questions.length - 1) {
+      finishTest(false, true);
+      return;
+    }
+    advanceQuestion(false);
   }
 
   function updateProgress() {
@@ -459,7 +427,6 @@
     const percent = Math.round((answered / total) * 100);
 
     els.answeredCount.textContent = String(answered);
-    els.sidePercent.textContent = percent + '%';
     els.progressFill.style.width = percent + '%';
     els.questionCount.innerHTML = 'Answered <strong>' + answered + '</strong> of ' + total;
   }
@@ -470,14 +437,14 @@
     if (state.submitted) return;
     if (completed) {
       for (let i = 0; i < state.questions.length; i += 1) {
-        if (state.answers[i] === null && !state.mistakes[i] && recordMistake(i)) break;
+        if (!state.processed[i] && gradeQuestion(i)) break;
       }
     }
     stopTimer();
     state.submitted = true;
 
     const details = state.questions.map(function (q, i) {
-      const given = state.answers[i];
+      const given = state.processed[i] ? state.answers[i] : null;
       let status = 'blank';
       if (given !== null) {
         status = given === getLocalizedQuestion(q).answer ? 'correct' : 'wrong';
@@ -497,8 +464,8 @@
       total: details.length,
       timeUsed: Math.min(TEST_SECONDS, Math.floor((Date.now() - state.testStartedAt) / 1000)),
       autoSubmitted: !!auto,
-      completed: !!completed,
-      passed: !!completed && state.mistakeCount < 3,
+      completed: allQuestionsHandled(),
+      passed: allQuestionsHandled() && state.mistakeCount < 3,
       mistakes: state.mistakeCount
     };
 
@@ -621,12 +588,7 @@
     els.progressFill = $('#progress-fill');
     els.timer = $('#timer');
     els.timerText = $('#timer-text');
-    els.navGrid = $('#nav-grid');
-    els.sidePercent = $('#side-percent');
-    els.prevBtn = $('#prev-btn');
     els.nextBtn = $('#next-btn');
-    els.clearBtn = $('#clear-btn');
-    els.answerFeedback = $('#answer-feedback');
     els.liveCorrectCount = $('#live-correct-count');
     els.liveWrongCount = $('#live-wrong-count');
 
@@ -684,31 +646,7 @@
       selectOption(Number(btn.dataset.option));
     });
 
-    els.navGrid.addEventListener('click', function (evt) {
-      const btn = evt.target.closest('button[data-jump]');
-      if (!btn) return;
-      goTo(Number(btn.dataset.jump));
-    });
-
-    els.prevBtn.addEventListener('click', function () { goTo(state.index - 1); });
-
-    els.nextBtn.addEventListener('click', function () {
-      if (state.index === state.questions.length - 1) {
-        if (state.answers[state.index] === null && recordMistake(state.index)) {
-          finishTest(false, false);
-          return;
-        }
-        requestSubmit();
-      } else {
-        goTo(state.index + 1);
-      }
-    });
-
-    els.clearBtn.addEventListener('click', function () {
-      if (state.submitted) return;
-      state.answers[state.index] = null;
-      renderQuestion();
-    });
+    els.nextBtn.addEventListener('click', nextQuestion);
 
     $('#submit-btn').addEventListener('click', requestSubmit);
 
@@ -776,12 +714,6 @@
         evt.preventDefault();
         const index = Number(evt.key) - 1;
         if (index < getLocalizedQuestion(state.questions[state.index]).options.length) selectOption(index);
-      } else if (evt.key === 'ArrowLeft') {
-        evt.preventDefault();
-        goTo(state.index - 1);
-      } else if (evt.key === 'ArrowRight') {
-        evt.preventDefault();
-        goTo(state.index + 1);
       }
     });
   }
@@ -791,9 +723,9 @@
     if (blank > 0) {
       openModal({
         title: 'Submit with ' + blank + ' unanswered?',
-        text: 'Each unanswered question counts as a mistake. You can go back and finish them first.',
+        text: 'Each unanswered question counts as a mistake if you submit now.',
         confirmLabel: 'Submit anyway',
-        cancelLabel: 'Keep answering',
+        cancelLabel: 'Continue test',
         onConfirm: function () { finishTest(false, true); }
       });
     } else {

@@ -20,18 +20,18 @@ finishing with fewer mistakes passes. The test ends after 15 minutes at most.
    time runs out and ends after 15 minutes at most.
 5. **Mistake limit** — incorrect answers, skips and timeouts count as mistakes; the third ends the
    test as failed.
-6. **Answer feedback** — shows whether an answer is correct and displays the correct option.
-7. **Live score** — correct-answer and mistake totals update as the test progresses.
-8. **Free navigation** — jump between questions with Previous / Next or the 5-column question navigator grid.
-9. **Change or clear answers** — before submitting, every answer can be changed or cleared.
-10. **Progress tracking** — answered count, progress bar and a live percentage in the sidebar.
-11. **Instant scoring** — score ring, percentage, pass/fail result, correct / wrong / unanswered tiles.
+6. **Deferred answer checking** — selections are graded when Next is clicked, not when selected.
+7. **Live score** — correct-answer and mistake totals update after each graded question.
+8. **Sequential test flow** — Next checks the current answer and advances without backward navigation.
+9. **Change answers before advancing** — update the selected option until Next is clicked.
+10. **Progress tracking** — answered count, progress bar and correct / wrong totals at the top of the test.
+11. **Test results** — score ring, percentage, pass/fail result, correct / wrong / unanswered tiles.
 12. **Full answer review** — every question with your answer and the correct answer, filterable by All / Wrong / Unanswered / Correct.
 13. **Question bank browser** — browse the questions and their correct answers.
 14. **Personal best** — best score saved in `localStorage` and shown on the home screen.
-15. **Keyboard support** — `1`–`4` select an option, `←` / `→` move between questions.
+15. **Keyboard support** — `1`–`4` select an option.
 16. **Confirm dialogs** — warns before submitting with unanswered questions or leaving an attempt.
-17. **Responsive + accessible** — mobile-first layout, semantic landmarks, ARIA roles on options and navigator, skip link, visible focus states, reduced-motion support.
+17. **Responsive + accessible** — mobile-first layout, semantic landmarks, ARIA roles on options, skip link, visible focus states, reduced-motion support.
 
 ## 📁 Project Structure
 
@@ -69,13 +69,13 @@ bank is not modified.
 
 - **Draw** — `shuffle(QUIZ_QUESTIONS).slice(0, 30)` picks the questions from the entire array; option order is
   fixed per question so the bank stays authoritative.
-- **Answer** — selecting an option stores its index in `state.answers`; only the final
-  selection counts. Feedback and correct-answer text use the selected language.
+- **Answer** — selecting an option stores its index in `state.answers` without grading it.
+  Clicking Next grades that response and updates the live counters.
 - **Score** — each answered question is `correct` or `wrong`; unset ones are `blank`.
   Three incorrect answers, skips or timeouts end the test as failed. Completion with fewer
   than three mistakes passes.
-- **Timer** — each question gets 30 seconds; expiry leaves an unanswered question blank and
-  advances automatically. A 15-minute overall limit prevents navigation from extending the test.
+- **Timer** — each question gets 30 seconds. An unanswered timeout counts as a mistake and
+  advances automatically; an answered timeout waits for Next. A 15-minute overall limit ends the test.
 - **Persistence** — only the personal best score is stored (`localStorage` key
   `quizcraft.best.v1`). Attempts themselves are not persisted.
 
@@ -90,7 +90,7 @@ Add a query string or hash to open a screen directly:
 | Link | Opens |
 | --- | --- |
 | `index.html` | Home screen |
-| `index.html?view=quiz` or `index.html#quiz` | Starts a new test immediately |
+| `index.html?view=quiz` or `index.html#quiz` | Opens language selection |
 | `index.html?view=bank` or `index.html#bank` | Question bank browser |
 | `index.html?view=home` | Home screen |
 
@@ -99,24 +99,23 @@ Add a query string or hash to open a screen directly:
 - **Palette** — deep indigo canvas (`#0b1020`), mint accent (`#35e0a1`), violet secondary
   (`#7c8cff`), plus red / amber for wrong and unanswered states.
 - **Type** — Sora for display headings, Plus Jakarta Sans for body text.
-- **Layout** — CSS Grid throughout; single-column stacked layout on phones, two-column
-  quiz layout (questions + sticky navigator) on desktop.
+- **Layout** — CSS Grid throughout; single-column quiz layout with responsive question and score panels.
 - **Motion** — subtle screen fade-in, card lift on hover, animated score ring; all disabled
   under `prefers-reduced-motion`.
 
 ### Responsive Breakpoints
 
-- **≥ 981px** — two-column quiz layout, sticky question navigator, side-by-side results.
-- **721–980px** — single-column quiz layout, navigator moves below the question card.
-- **≤ 720px** — compact header, full-width hero buttons, 2×2 stat grid, 8-column navigator,
-  3-across result tiles, stacked review header.
-- **≤ 420px** — 6-column navigator, tighter option padding.
+- **≥ 981px** — full-width quiz card and side-by-side results.
+- **721–980px** — single-column quiz layout.
+- **≤ 720px** — compact header, full-width hero buttons, 2×2 stat grid, 3-across result tiles,
+  stacked review header.
+- **≤ 420px** — tighter option padding.
 
 ## 📊 Screens
 
 1. **Home** — headline, start / browse buttons, key test settings and "How it works".
 2. **Language selection** — choose English or Malayalam.
-3. **Quiz** — question card, answer feedback, live score, timer, navigator and Submit.
+3. **Quiz** — live correct / wrong counters, question card, timer, Next, Submit and Exit.
 4. **Result** — pass/fail verdict, score ring and tiles (correct / wrong / unanswered).
 5. **Review** — every question with your answer vs. the correct answer, with status filters.
 6. **Question bank** — browse the questions and answers.

@@ -50,7 +50,7 @@
             <p class="lede">
               Each test selects <strong>30 random questions</strong>. You have <strong>30 seconds</strong>
               to answer each question, with a maximum test duration of <strong>15 minutes</strong>.
-              Get instant scoring and review your answers when you finish.
+              See your score as you progress and review your answers when you finish.
             </p>
 
             <div class="hero-actions">
@@ -97,7 +97,7 @@
                 <span class="step-num">2</span>
                 <div>
                   <strong>One answer per question</strong>
-                  <p>Pick the single best option, or change it any time before submitting.</p>
+                  <p>Pick or change your answer before clicking Next.</p>
                 </div>
               </li>
               <li>
@@ -138,6 +138,17 @@
     <section class="screen" id="screen-quiz" aria-labelledby="quiz-title">
       <div class="shell quiz-layout">
         <div class="quiz-main">
+          <div class="live-score" aria-label="Test score" aria-live="polite">
+            <div class="live-score-item live-score-correct">
+              <span>Correct answers</span>
+              <strong id="live-correct-count">0</strong>
+            </div>
+            <div class="live-score-item live-score-wrong">
+              <span>Wrong answers</span>
+              <strong id="live-wrong-count">0</strong>
+            </div>
+          </div>
+
           <div class="quiz-topbar">
             <div class="topbar-info">
               <h2 id="quiz-title">Question <span id="q-current">1</span> <span class="of">of</span> <span id="q-total">30</span></h2>
@@ -159,16 +170,8 @@
             <h3 class="question-text" id="question-text">Loading question&hellip;</h3>
 
             <div class="options" id="options" role="radiogroup" aria-labelledby="question-text"><!-- injected --></div>
-            <p class="answer-feedback" id="answer-feedback" role="status" aria-live="polite" hidden></p>
 
             <div class="question-actions">
-              <button type="button" class="outline-btn" id="prev-btn">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M19 12H5"></path><path d="M11 18l-6-6 6-6"></path>
-                </svg>
-                Previous
-              </button>
-              <button type="button" class="outline-btn subtle" id="clear-btn">Clear answer</button>
               <button type="button" class="solid-btn" id="next-btn">
                 Next
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -177,37 +180,14 @@
               </button>
             </div>
 
-            <p class="kbd-hint">Tip: press <kbd>1</kbd>&ndash;<kbd>4</kbd> to answer, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move.</p>
+            <p class="kbd-hint">Tip: press <kbd>1</kbd>&ndash;<kbd>4</kbd> to select an answer.</p>
           </article>
-        </div>
 
-        <aside class="quiz-side" aria-labelledby="nav-title">
-          <div class="side-card">
-            <div class="live-score" aria-label="Live score">
-              <div class="live-score-item live-score-wrong">
-                <span>Incorrect</span>
-                <strong id="live-wrong-count">0</strong>
-              </div>
-              <div class="live-score-item live-score-correct">
-                <span>Correct</span>
-                <strong id="live-correct-count">0</strong>
-              </div>
-            </div>
-            <h3 id="nav-title">Question navigator</h3>
-            <div class="nav-grid" id="nav-grid"><!-- injected --></div>
-            <ul class="nav-legend">
-              <li><span class="key answered" aria-hidden="true"></span> Answered</li>
-              <li><span class="key current" aria-hidden="true"></span> Current</li>
-              <li><span class="key" aria-hidden="true"></span> Not answered</li>
-            </ul>
-            <div class="side-progress">
-              <span>Progress</span>
-              <strong id="side-percent">0%</strong>
-            </div>
-            <button type="button" class="solid-btn full" id="submit-btn">Submit test</button>
+          <div class="quiz-actions">
+            <button type="button" class="solid-btn" id="submit-btn">Submit test</button>
             <button type="button" class="text-btn" id="quit-btn">Exit without submitting</button>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
