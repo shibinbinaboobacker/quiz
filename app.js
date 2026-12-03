@@ -72,6 +72,35 @@
   };
 
   const els = {};
+  let questionImageRequest = 0;
+
+  function renderQuestionImage(imagePath, questionId) {
+    const image = els.questionImage;
+    const requestId = ++questionImageRequest;
+
+    image.hidden = true;
+    image.removeAttribute('src');
+    image.alt = '';
+    image.onload = null;
+    image.onerror = null;
+
+    if (typeof imagePath !== 'string' || imagePath.trim() === '') return;
+
+    image.alt = 'Question image';
+    image.onload = function () {
+      if (requestId === questionImageRequest && image.naturalWidth > 0) {
+        image.hidden = false;
+      }
+    };
+    image.onerror = function () {
+      if (requestId !== questionImageRequest) return;
+      image.removeAttribute('src');
+      image.alt = '';
+      image.hidden = true;
+      console.error('Unable to load image for question ' + questionId + ': ' + imagePath);
+    };
+    image.src = imagePath;
+  }
 
   /* ------------------------------------------------------------ storage */
 
@@ -347,14 +376,7 @@
     els.qCurrent.textContent = String(state.index + 1);
     els.qTotal.textContent = String(state.questions.length);
     els.questionText.textContent = q.question;
-    els.questionImage.hidden = !sourceQuestion.image;
-    if (sourceQuestion.image) {
-      els.questionImage.src = sourceQuestion.image;
-      els.questionImage.alt = 'Traffic sign';
-    } else {
-      els.questionImage.removeAttribute('src');
-      els.questionImage.alt = '';
-    }
+    renderQuestionImage(sourceQuestion.image || q.image, sourceQuestion.id);
 
     els.options.innerHTML = q.options.map(function (opt, i) {
       const selected = chosen === i;
