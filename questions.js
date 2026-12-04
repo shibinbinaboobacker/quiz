@@ -15,7 +15,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 2,
-    image: "images/501.png",
+    image: "images/a501.png",
     question: "This sign represents",
     options: ["Give way", "Hospital ahead", "Trafficisland ahead", "One way sign"],
     answer: 0
@@ -51,133 +51,133 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 7,
-    image: null,
+    image: "images/a506.png",
     question: "This sign represents",
     options: ["U-Turn Prohibited sign", "Right turn prohibited sign", "Overtaking through left prohibited sign", "Right turn sign"],
     answer: 1
   },
   {
     id: 8,
-    image: null,
+    image: "images/a507.png",
     question: "This sign represents",
     options: ["Overtaking prohibited  through the left side", "Turn left ", "Left turn prohibited", "None of the above"],
     answer: 2
   },
   {
     id: 9,
-    image: null,
+    image: "images/a508.png",
     question: "This sign represents",
     options: ["Right turn prohibited", "Sharp curve to the right", "U-Turn Prohibited", "Right hand curve"],
     answer: 2
   },
   {
     id: 10,
-    image: null,
+    image: "images/a509.png",
     question: "This sign represents",
     options: ["Speed limit 2 km/h", "No entry for vehicles having more than 2 meters width", "No entry for vehicles having more than 2 meters height", "No entry for vehicles having more than 2 meters radius"],
     answer: 1
   },
   {
     id: 11,
-    image: null,
+    image: "images/a510.png",
     question: "This sign represents",
     options: ["Entry only for vehicles with height above 3.5 meters", "Entry only for vehicles with width above 3.5 meters", "Entry for vehicles having height not exceeding 3.5 meters", "Entry for vehicles having height exceeding 3.5 meters"],
     answer: 2
   },
   {
     id: 12,
-    image: null,
+    image: "images/a511.png",
     question: "This sign represents",
     options: ["Drive the vehicle not exceeding 50 km/hr", "Drive the vehicle at 50 km/hr", "Drive the vehicle exceeding 50 km/hr", "School zone sign"],
     answer: 0
   },
   {
     id: 13,
-    image: null,
+    image: "images/a512.png",
     question: "This sign represents",
     options: ["End of restriction", "Do not stop", "No parking", "No stopping"],
     answer: 2
   },
   {
     id: 14,
-    image: null,
+    image: "images/a513.png",
     question: "This sign represents",
     options: ["Bus Stop", "Bus way", "Mandatory bus track", "Bus parking"],
     answer: 0
   },
   {
     id: 15,
-    image: null,
+    image: "images/a514.png",
     question: "This sign represents",
     options: ["Keep left", "There is no road to the left", "Compulsory turn left", "Left turn"],
     answer: 2
   },
   {
     id: 16,
-    image: null,
+    image: "images/a515.png",
     question: "This sign represents",
     options: ["Compulsory one way", "Compulsory straight ahead", "No side roads", "Unit directional traffic"],
     answer: 1
   },
   {
     id: 17,
-    image: null,
+    image: "images/a516.png",
     question: "This sign represents",
     options: ["Road to the right in front", "There are roads ahead and to the right", "Compulsory go ahead or turn to right", "Right hand curve in straight road"],
     answer: 2
   },
   {
     id: 18,
-    image: null,
+    image: "images/a517.png",
     question: "This sign represents",
     options: ["Compulsory ahead or turn right", "Left hand curve in straight road", "Side road ahead", "Compulsory ahead or turn left"],
     answer: 3
   },
   {
     id: 19,
-    image: null,
+    image: "images/a518.png",
     question: "This sign represents",
     options: ["Road closed", "No parking", "End of speed restriction", "No entry"],
     answer: 2
   },
   {
     id: 20,
-    image: null,
+    image: "images/a519.png",
     question: "This sign represents",
     options: ["Entry through right side prohibited", "Entry through left side prohibited", "No entry", "Overtaking prohibited"],
     answer: 3
   },
   {
     id: 21,
-    image: null,
+    image: "images/a520.png",
     question: "This sign represents",
     options: ["No entry", "One way traffic", "No entry for both side vehicles", "Overtaking prohibited"],
     answer: 1
   },
   {
     id: 22,
-    image: null,
+    image: "images/a521.png",
     question: "This sign represents",
     options: ["Turn right ahead", "Right hairpin bend", "Keep right", "Right hand curve"],
     answer: 3
   },
   {
     id: 23,
-    image: null,
+    image: "images/a522.png",
     question: "This sign represents",
     options: ["Left hand curve", "Left ascent", "Keep left", "Turn left ahead"],
     answer: 0
   },
   {
     id: 24,
-    image: null,
+    image: "images/a523.png",
     question: "This sign represents",
     options: ["Right hairpin bend", "Right turn ahead", "Right descent", "Right hand curve"],
     answer: 0
   },
   {
     id: 25,
-    image: null,
+    image: "images/a524.png",
     question: "This sign represents",
     options: ["Left hand curve", "Turn left ahead", "Left hairpin bend", "Keep left"],
     answer: 2
@@ -185,49 +185,49 @@ const QUIZ_QUESTIONS = [
 
   {
     id: 26,
-    image: null,
+    image: "images/a525.png",
     question: "This sign represents",
     options: ["Left descent", "Left reverse bend", "Left hairpin bend", "Left hand curve"],
     answer: 1
   },
   {
     id: 27,
-    image: null,
+    image: "images/a526.png",
     question: "This sign represents",
     options: ["Right reverse bend", "Right hairpin bend", "Turn right and go ahead", "Right hand curve"],
     answer: 1
   },
   {
     id: 28,
-    image: null,
+    image: "images/a527.png",
     question: "This sign represents",
     options: ["Steep ascent", "Steep descent", "Hill climbing", "Towing vehicle"],
     answer: 0
   },
   {
     id: 29,
-    image: null,
+    image: "images/a528.png",
     question: "This sign represents",
     options: ["Steep ascent", "Towing vehicle", "Slippery road", "Steep descent"],
     answer: 3
   },
   {
     id: 30,
-    image: null,
+    image: "images/a529.png",
     question: "This sign represents",
     options: ["Narrow road ahead", "Tunnel entry", "Roads on both sides ahead", "Narrow bridge ahead"],
     answer: 0
   },
   {
     id: 31,
-    image: null,
+    image: "images/a530.png",
     question: "This sign represents",
     options: ["Narrow road ahead", "Y-Intersection", "Road widens ahead", "Roads on both sides in front"],
     answer: 2
   },
   {
     id: 32,
-    image: null,
+    image: "images/a531.png",
     question: "This sign represents",
     options: ["Falling rocks", "Slippery road", "Dip on road", "Loose gravel"],
     answer: 3
