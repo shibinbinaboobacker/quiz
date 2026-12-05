@@ -227,7 +227,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 32,
-    image: "images/a531.png",
+    image: null,
     question: "This sign represents",
     options: ["Falling rocks", "Slippery road", "Dip on road", "Loose gravel"],
     answer: 3
