@@ -15,7 +15,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 2,
-    image: "images/a501.png",
+    image: "images/1.png",
     question: "This sign represents",
     options: ["Give way", "Hospital ahead", "Trafficisland ahead", "One way sign"],
     answer: 0
@@ -23,161 +23,161 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 3,
-    image: "images/a502.png",
+    image: "images/2.png",
     question: "This sign represents",
     options: ["No entry sign", "One way sign", "No Entry for cars and motor cycles sign", "Road closed sign"],
     answer: 0
   },
   {
     id: 4,
-    image: "images/a503.png",
+    image: "images/3.png",
     question: "This sign represents",
     options: ["No entry sign", "NO vehicles in both direction sign", "One-way traffic sign", "None of the above"],
     answer: 2
   },
   {
     id: 5,
-    image: "images/a504.png",
+    image: "images/4.png",
     question: "This sign represents",
     options: ["Horn prohibited", "Compulsory sound horn", "May sound horn", "None of the above"],
     answer: 0
   },
   {
     id: 6,
-    image: "images/a505.png",
+    image: "images/5.png",
     question: "This sign represents",
     options: ["Bullock cart prohibited", "Cycle prohibited", "All vehicles prohibited", "No entry"],
     answer: 0
   },
   {
     id: 7,
-    image: "images/a506.png",
+    image: "images/6.png",
     question: "This sign represents",
     options: ["U-Turn Prohibited sign", "Right turn prohibited sign", "Overtaking through left prohibited sign", "Right turn sign"],
     answer: 1
   },
   {
     id: 8,
-    image: "images/a507.png",
+    image: "images/7.png",
     question: "This sign represents",
     options: ["Overtaking prohibited  through the left side", "Turn left ", "Left turn prohibited", "None of the above"],
     answer: 2
   },
   {
     id: 9,
-    image: "images/a508.png",
+    image: "images/8.png",
     question: "This sign represents",
     options: ["Right turn prohibited", "Sharp curve to the right", "U-Turn Prohibited", "Right hand curve"],
     answer: 2
   },
   {
     id: 10,
-    image: "images/a509.png",
+    image: "images/9.png",
     question: "This sign represents",
     options: ["Speed limit 2 km/h", "No entry for vehicles having more than 2 meters width", "No entry for vehicles having more than 2 meters height", "No entry for vehicles having more than 2 meters radius"],
     answer: 1
   },
   {
     id: 11,
-    image: "images/a510.png",
+    image: "images/10.png",
     question: "This sign represents",
     options: ["Entry only for vehicles with height above 3.5 meters", "Entry only for vehicles with width above 3.5 meters", "Entry for vehicles having height not exceeding 3.5 meters", "Entry for vehicles having height exceeding 3.5 meters"],
     answer: 2
   },
   {
     id: 12,
-    image: "images/a511.png",
+    image: "images/11.png",
     question: "This sign represents",
     options: ["Drive the vehicle not exceeding 50 km/hr", "Drive the vehicle at 50 km/hr", "Drive the vehicle exceeding 50 km/hr", "School zone sign"],
     answer: 0
   },
   {
     id: 13,
-    image: "images/a512.png",
+    image: "images/12.png",
     question: "This sign represents",
     options: ["End of restriction", "Do not stop", "No parking", "No stopping"],
     answer: 2
   },
   {
     id: 14,
-    image: "images/a513.png",
+    image: "images/13.png",
     question: "This sign represents",
     options: ["Bus Stop", "Bus way", "Mandatory bus track", "Bus parking"],
     answer: 0
   },
   {
     id: 15,
-    image: "images/a514.png",
+    image: "images/14.png",
     question: "This sign represents",
     options: ["Keep left", "There is no road to the left", "Compulsory turn left", "Left turn"],
     answer: 2
   },
   {
     id: 16,
-    image: "images/a515.png",
+    image: "images/15.png",
     question: "This sign represents",
     options: ["Compulsory one way", "Compulsory straight ahead", "No side roads", "Unit directional traffic"],
     answer: 1
   },
   {
     id: 17,
-    image: "images/a516.png",
+    image: "images/16.png",
     question: "This sign represents",
     options: ["Road to the right in front", "There are roads ahead and to the right", "Compulsory go ahead or turn to right", "Right hand curve in straight road"],
     answer: 2
   },
   {
     id: 18,
-    image: "images/a517.png",
+    image: "images/17.png",
     question: "This sign represents",
     options: ["Compulsory ahead or turn right", "Left hand curve in straight road", "Side road ahead", "Compulsory ahead or turn left"],
     answer: 3
   },
   {
     id: 19,
-    image: "images/a518.png",
+    image: "images/18.png",
     question: "This sign represents",
     options: ["Road closed", "No parking", "End of speed restriction", "No entry"],
     answer: 2
   },
   {
     id: 20,
-    image: "images/a519.png",
+    image: "images/19.png",
     question: "This sign represents",
     options: ["Entry through right side prohibited", "Entry through left side prohibited", "No entry", "Overtaking prohibited"],
     answer: 3
   },
   {
     id: 21,
-    image: "images/a520.png",
+    image: "images/20.png",
     question: "This sign represents",
     options: ["No entry", "One way traffic", "No entry for both side vehicles", "Overtaking prohibited"],
     answer: 1
   },
   {
     id: 22,
-    image: "images/a521.png",
+    image: "images/21.png",
     question: "This sign represents",
     options: ["Turn right ahead", "Right hairpin bend", "Keep right", "Right hand curve"],
     answer: 3
   },
   {
     id: 23,
-    image: "images/a522.png",
+    image: "images/22.png",
     question: "This sign represents",
     options: ["Left hand curve", "Left ascent", "Keep left", "Turn left ahead"],
     answer: 0
   },
   {
     id: 24,
-    image: "images/a523.png",
+    image: "images/23.png",
     question: "This sign represents",
     options: ["Right hairpin bend", "Right turn ahead", "Right descent", "Right hand curve"],
     answer: 0
   },
   {
     id: 25,
-    image: "images/a524.png",
+    image: "images/24.png",
     question: "This sign represents",
     options: ["Left hand curve", "Turn left ahead", "Left hairpin bend", "Keep left"],
     answer: 2
@@ -185,140 +185,140 @@ const QUIZ_QUESTIONS = [
 
   {
     id: 26,
-    image: "images/a525.png",
+    image: "images/25.png",
     question: "This sign represents",
     options: ["Left descent", "Left reverse bend", "Left hairpin bend", "Left hand curve"],
     answer: 1
   },
   {
     id: 27,
-    image: "images/a526.png",
+    image: "images/26.png",
     question: "This sign represents",
     options: ["Right reverse bend", "Right hairpin bend", "Turn right and go ahead", "Right hand curve"],
     answer: 1
   },
   {
     id: 28,
-    image: "images/a527.png",
+    image: "images/27.png",
     question: "This sign represents",
     options: ["Steep ascent", "Steep descent", "Hill climbing", "Towing vehicle"],
     answer: 0
   },
   {
     id: 29,
-    image: "images/a528.png",
+    image: "images/28.png",
     question: "This sign represents",
     options: ["Steep ascent", "Towing vehicle", "Slippery road", "Steep descent"],
     answer: 3
   },
   {
     id: 30,
-    image: "images/a529.png",
+    image: "images/29.png",
     question: "This sign represents",
     options: ["Narrow road ahead", "Tunnel entry", "Roads on both sides ahead", "Narrow bridge ahead"],
     answer: 0
   },
   {
     id: 31,
-    image: "images/a530.png",
+    image: "images/30.png",
     question: "This sign represents",
     options: ["Narrow road ahead", "Y-Intersection", "Road widens ahead", "Roads on both sides in front"],
     answer: 2
   },
   {
     id: 32,
-    image: null,
+    image: "images/31.png",
     question: "This sign represents",
     options: ["Falling rocks", "Slippery road", "Dip on road", "Loose gravel"],
     answer: 3
   },
   {
     id: 33,
-    image: null,
+    image: "images/32.png",
     question: "This sign represents",
     options: ["Cycle track", "Cycle crossing prohibited", "Cycle crossing", "Motorcycle track"],
     answer: 0
   },
   {
     id: 34,
-    image: null,
+    image: "images/33.png",
     question: "This sign represents",
     options: ["Cattle prohibited", "Possibility of cattle on road", "Vehicles carrying cattle prohibited", "Vehicles carrying cattle allowed"],
     answer: 1
   },
   {
     id: 35,
-    image: null,
+    image: "images/34.png",
     question: "This sign represents",
     options: ["School ahead", "Pedestrians crossing", "Footpath for school children", "School children crossing"],
     answer: 0
   },
   {
     id: 36,
-    image: null,
+    image: "images/35.png",
     question: "This sign represents",
     options: ["Bridge ahead", "Ferry", "Airport ahead", "Ship port ahead"],
     answer: 1
   },
   {
     id: 37,
-    image: null,
+    image: "images/36.png",
     question: "This sign represents",
     options: ["Barrier ahead", "Railway crossing ahead", "Weighbridge ahead", "Ferry"],
     answer: 0
   },
   {
     id: 38,
-    image: null,
+    image: "images/37.png",
     question: "This sign represents",
     options: ["Drainage in middle", "Bridge ahead", "Gap in median", "U-turn"],
     answer: 2
   },
   {
     id: 39,
-    image: null,
+    image: "images/38.png",
     question: "This sign represents",
     options: ["No parking I", "Cross road", "Road ends", "No entry"],
     answer: 1
   },
   {
     id: 40,
-    image: null,
+    image: "images/39.png",
     question: "This sign represents",
     options: ["Left turn", "Left side road junction", "T-Road", "Compulsory go ahead or turn left"],
     answer: 1
   },
   {
     id: 41,
-    image: null,
+    image: "images/40.png",
     question: "This sign represents",
     options: ["Y-Intersection left", "Left side road junction", "Side road left", "Compulsory go ahead or turn left"],
     answer: 0
   },
   {
     id: 42,
-    image: null,
+    image: "images/41.png",
     question: "This sign represents",
     options: ["Right side road junction", "Y-Intersection right", "Side road right", "Compulsory go ahead or turn right"],
     answer: 1
   },
   {
     id: 43,
-    image: null,
+    image: "images/42.png",
     question: "This sign represents",
     options: ["Y-Intersection left", "Turn right", "Y-Intersection", "Y-Intersection right"],
     answer: 2
   },
   {
     id: 44,
-    image: null,
+    image: "images/43.png",
     question: "This sign represents",
     options: ["Right and left road divides", "Staggered junction ahead", "T-Intersection", "Junction ahead"],
     answer: 1
   },
   {
     id: 45,
-    image: null,
+    image: "images/44.png",
     question: "This sign represents",
     options: ["Junction", "Roads from 3 sides join", "Roundabout", "Road restricted"],
     answer: 2
@@ -326,84 +326,84 @@ const QUIZ_QUESTIONS = [
 
   {
     id: 46,
-    image: null,
+    image: "images/45.png",
     question: "This sign represents",
     options: ["Men at work", "Children playing", "Pedestrian crossing", "Mud on road"],
     answer: 0
   },
   {
     id: 47,
-    image: null,
+    image: "images/46.png",
     question: "This sign represents",
     options: ["Unguarded level cross", "Guarded level cross", "Barrier ahead", "Road closed"],
     answer: 1
   },
   {
     id: 48,
-    image: null,
+    image: "images/47.png",
     question: "This sign represents",
     options: ["Railway station near ", "Level crossing unguarded ", "Level crossing guarded ", "Train coming"],
     answer: 1
   },
   {
     id: 49,
-    image: null,
+    image: "images/48.png",
     question: "This sign represents",
     options: ["First aid post ", "Resting place ", "Hospital ", "Clinic"],
     answer: 2
   },
   {
     id: 50,
-    image: null,
+    image: "images/49.png",
     question: "This sign represents",
     options: ["First aid post ", "Resting place ", "Hospital ", "Ambulance"],
     answer: 0
   },
   {
     id: 51,
-    image: null,
+    image: "images/50.png",
     question: "This sign represents",
     options: ["Hospital ", "Resting place ", "First aid post ", "Clinic"],
     answer: 1
   },
   {
     id: 52,
-    image: null,
+    image: "images/51.png",
     question: "This sign represents",
     options: ["No through side road ", "Left turn ", "Bridge ahead ", "Left side service road"],
     answer: 0
   },
   {
     id: 53,
-    image: null,
+    image: "images/52.png",
     question: "This sign represents",
     options: ["Service road ahead ", "Main road ahead ", "No through road ", "Bridge ahead"],
     answer: 2
   },
   {
     id: 54,
-    image: null,
+    image: "images/53.png",
     question: "This sign represents",
     options: ["Parking prohibited ", "Parking both sides ", "Police aid post ", "Service road on both sides"],
     answer: 1
   },
   {
     id: 55,
-    image: null,
+    image: "images/54.png",
     question: "This sign represents",
     options: ["Parking lot – scooters and motorcycles ", "Scooters and motorcycles prohibited ", "Scooters and motorcycles repairing ", "Penalty for scooters if parked"],
     answer: 0
   },
   {
     id: 56,
-    image: null,
+    image: "images/55.png",
     question: "This sign represents",
     options: ["No entry for private cars ", "Parking lot taxi / Taxi stand ", "Parking for police vehicles ", "No entry for taxis"],
     answer: 1
   },
   {
     id: 57,
-    image: null,
+    image: "images/56.png",
     question: "The sign represents:",
     options: [
       "Petrol pump",
@@ -415,7 +415,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 58,
-    image: null,
+    image: "images/57.png",
     question: "The sign represents:",
     options: [
       "Keep right side",
@@ -499,7 +499,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 65,
-    image: null,
+    image: "images/58.png",
     question: "This sign represents:",
     options: [
       "Request to stop the vehicle from front and pass the vehicles coming from the left",
@@ -512,7 +512,7 @@ const QUIZ_QUESTIONS = [
 
   {
     id: 66,
-    image: null,
+    image: "images/59.png",
     question: "This sign represents:",
     options: [
       "Request to stop the vehicle from front",
@@ -524,7 +524,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 67,
-    image: null,
+    image: "images/60.png",
     question: "This sign represents:",
     options: [
       "Request to stop the vehicle from behind",
@@ -536,7 +536,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 68,
-    image: null,
+    image: "images/61.png",
     question: "This sign represents:",
     options: [
       "Request to stop the vehicle from right",
@@ -548,7 +548,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 69,
-    image: null,
+    image: "images/62.png",
     question: "This sign represents:",
     options: [
       "Request to stop the vehicle from behind and front",
@@ -560,7 +560,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 70,
-    image: null,
+    image: "images/63.png",
     question: "This sign represents:",
     options: [
       "Request to stop the vehicle from left",
@@ -572,7 +572,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 71,
-    image: null,
+    image: "images/64.png",
     question: "This sign represents:",
     options: [
       "To change sign",
@@ -584,7 +584,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 72,
-    image: null,
+    image: "images/65.png",
     question: "This sign represents:",
     options: [
       "To start vehicles approaching from left side",
@@ -632,7 +632,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 76,
-    image: null,
+    image: "images/66.png",
     question: "This sign represents:",
     options: [
       "Intends to turn left",
@@ -644,7 +644,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 77,
-    image: null,
+    image: "images/67.png",
     question: "This sign represents:",
     options: [
       "Intends to go straight",
@@ -656,7 +656,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 78,
-    image: null,
+    image: "images/68.png",
     question: "This sign represents:",
     options: [
       "Request to stop the vehicle coming behind",
@@ -754,7 +754,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 86,
-    image: null,
+    image: "images/69.png",
     question: "As shown in the picture, what does the broken line in the road mean?",
     options: [
       "No restriction for crossing the line.",
@@ -766,7 +766,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 87,
-    image: null,
+    image: "images/70.png",
     question: "As shown in the picture, continuous white line in the road means:",
     options: [
       "No restriction for crossing the line.",
@@ -778,7 +778,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 88,
-    image: null,
+    image: "images/71.png",
     question: "As shown in the picture, double continuous white line in the road means:",
     options: [
       "You cannot cross the line in any circumstances.",
@@ -790,7 +790,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 89,
-    image: null,
+    image: "images/72.png",
     question: "As shown in the picture, yellow solid centre line means:",
     options: [
       "No restriction for crossing the line.",
@@ -802,7 +802,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 90,
-    image: null,
+    image: "images/73.png",
     question: "As shown in the picture, edge line means:",
     options: [
       "Edge line marked at the edge of the road.",
@@ -814,7 +814,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 91,
-    image: null,
+    image: "images/74.png",
     question: "As shown in the picture, rumble strips mean:",
     options: [
       "Raised pieces of material horizontally placed across the carriageway.",
@@ -826,7 +826,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 92,
-    image: null,
+    image: "images/75.png",
     question: "As shown in the picture, what does the green-yellow continuous line near the edge of the road mean?",
     options: [
       "Vehicles should stop at the stopping restriction.",
@@ -838,7 +838,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 93,
-    image: null,
+    image: "images/76.png",
     question: "As shown in the picture, traffic islands/median strips marked on the centre of the road mean:",
     options: [
       "Traffic islands are raised areas on a road to direct traffic.",
@@ -850,7 +850,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 94,
-    image: null,
+    image: "images/77.png",
     question: "As shown in the picture, zebra white or yellow marking on the side of the road means:",
     options: [
       "These lines ensure the sustained flow of traffic by indicating to drivers that stopping or parking is prohibited.",
@@ -862,7 +862,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 95,
-    image: null,
+    image: "images/78.png",
     question: "In a zigzag line marked road, if the vehicle in front of you stops, then:",
     options: [
       "You may need to reverse the vehicle.",
@@ -874,7 +874,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 96,
-    image: null,
+    image: "images/79.png",
     question: "As shown in the picture, Yellow Box Junction marked on the road means:",
     options: [
       "You may enter a Yellow Box Junction if the exit ahead is clear.",
@@ -886,7 +886,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 97,
-    image: null,
+    image: "images/80.png",
     question: "In the picture, if you want to take a \"U\" turn on this road, you should:",
     options: [
       "Move forward since prohibited.",
@@ -898,7 +898,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 98,
-    image: null,
+    image: "images/81.png",
     question: "When you want to change from one lane to another, you should:",
     options: [
       "Check for a safe space through the rear-view mirror and change the lane if it is safe to do so.",
@@ -910,7 +910,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 99,
-    image: null,
+    image: "images/82.png",
     question: "Double broken lines marked across the road mean:",
     options: [
       "Entering a major road, give way to vehicles coming from the right.",
@@ -922,7 +922,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 100,
-    image: null,
+    image: "images/83.png",
     question: "This direction symbol between dotted lines indicates:",
     options: [
       "Left ahead.",
