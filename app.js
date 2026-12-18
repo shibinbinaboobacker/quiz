@@ -245,9 +245,19 @@
   /* ------------------------------------------------------------ question bank browser */
 
   function renderBank() {
+    if (els.bankLanguageButton) {
+      const isMalayalam = state.language === 'ml';
+      els.bankLanguageButton.textContent = isMalayalam ? 'English' : 'മലയാളം';
+      els.bankLanguageButton.setAttribute('aria-pressed', String(isMalayalam));
+    }
+
     els.bankList.innerHTML = QUIZ_QUESTIONS.map(function (sourceQuestion) {
       const q = getLocalizedQuestion(sourceQuestion);
       const correctText = q.options[q.answer];
+      const isMalayalam = state.language === 'ml';
+      const answerLabel = isMalayalam ? 'ഉത്തരം' : 'Answer';
+      const correctLabel = isMalayalam ? 'ശരി' : 'Correct';
+      const optionsLabel = isMalayalam ? 'ഓപ്ഷനുകൾ' : 'Options';
       const imagePath = sourceQuestion.image || q.image;
       const imageHtml = imagePath
         ? '<img class="bank-question-image" src="' + escapeHtml(imagePath) + '" alt="Question image" loading="lazy" onerror="this.hidden=true">'
@@ -255,17 +265,28 @@
       return (
         '<article class="review-item is-correct">' +
           '<div class="review-top">' +
-            '<span class="tag correct">Answer ' + LETTERS[q.answer] + '</span>' +
+            '<span class="tag correct">' + answerLabel + ' ' + LETTERS[q.answer] + '</span>' +
           '</div>' +
           '<p class="review-q">' + escapeHtml(q.question) + '</p>' +
           imageHtml +
           '<dl class="review-answers">' +
-            '<div><dt>Correct</dt><dd class="good">' + escapeHtml(correctText) + '</dd></div>' +
-            '<div><dt>Options</dt><dd>' + q.options.map(escapeHtml).join(' &middot; ') + '</dd></div>' +
+            '<div><dt>' + correctLabel + '</dt><dd class="good">' + escapeHtml(correctText) + '</dd></div>' +
+            '<div><dt>' + optionsLabel + '</dt><dd>' + q.options.map(escapeHtml).join(' &middot; ') + '</dd></div>' +
           '</dl>' +
         '</article>'
       );
     }).join('');
+  }
+
+  function updateBankLanguage(language) {
+    state.language = language;
+    document.documentElement.lang = language === 'ml' ? 'ml' : 'en';
+    if (els.bankLanguageButton) {
+      const isMalayalam = language === 'ml';
+      els.bankLanguageButton.textContent = isMalayalam ? 'English' : 'മലയാളം';
+      els.bankLanguageButton.setAttribute('aria-pressed', String(isMalayalam));
+    }
+    renderBank();
   }
 
   function openBank() {
@@ -648,6 +669,7 @@
     els.reviewSummary = $('#review-summary');
 
     els.bankList = $('#bank-list');
+    els.bankLanguageButton = $('#bank-language-btn');
 
     els.modal = $('#modal');
     els.modalTitle = $('#modal-title');
@@ -665,6 +687,9 @@
     $('#browse-all-btn').addEventListener('click', openBank);
     $('#nav-browse-all').addEventListener('click', openBank);
     $('#bank-start-btn').addEventListener('click', showLanguageSelection);
+    els.bankLanguageButton.addEventListener('click', function () {
+      updateBankLanguage(state.language === 'ml' ? 'en' : 'ml');
+    });
     $('#language-en-btn').addEventListener('click', function () { startTest('en'); });
     els.languageMalayalamButton.addEventListener('click', function () { startTest('ml'); });
     $('#language-back-btn').addEventListener('click', goHome);
@@ -816,6 +841,7 @@
 
     if (!hasCompleteMalayalamBank()) {
       els.languageMalayalamButton.disabled = true;
+      els.bankLanguageButton.disabled = true;
       els.languageError.hidden = false;
       els.languageError.textContent = 'Malayalam questions could not be loaded. Please choose English.';
       console.error('Malayalam question bank is incomplete or invalid.');
