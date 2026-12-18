@@ -72,7 +72,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 10,
-    image: "images/9.png",
+    image: "images/9.webp",
     question: "This sign represents",
     options: ["Speed limit 2 km/h", "No entry for vehicles having more than 2 meters width", "No entry for vehicles having more than 2 meters height", "No entry for vehicles having more than 2 meters radius"],
     answer: 1
@@ -86,7 +86,7 @@ const QUIZ_QUESTIONS = [
   },
   {
     id: 12,
-    image: "images/11.png",
+    image: "images/11.webp",
     question: "This sign represents",
     options: ["Drive the vehicle not exceeding 50 km/hr", "Drive the vehicle at 50 km/hr", "Drive the vehicle exceeding 50 km/hr", "School zone sign"],
     answer: 0

@@ -1038,6 +1038,15 @@ kbd {
   line-height: 1.45;
 }
 
+.bank-question-image {
+  display: block;
+  width: min(100%, 360px);
+  max-height: 360px;
+  height: auto;
+  margin: 0 auto 0.9rem;
+  object-fit: contain;
+}
+
 .review-answers {
   display: grid;
   gap: 0.35rem;

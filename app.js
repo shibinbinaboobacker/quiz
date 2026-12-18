@@ -248,12 +248,17 @@
     els.bankList.innerHTML = QUIZ_QUESTIONS.map(function (sourceQuestion) {
       const q = getLocalizedQuestion(sourceQuestion);
       const correctText = q.options[q.answer];
+      const imagePath = sourceQuestion.image || q.image;
+      const imageHtml = imagePath
+        ? '<img class="bank-question-image" src="' + escapeHtml(imagePath) + '" alt="Question image" loading="lazy" onerror="this.hidden=true">'
+        : '';
       return (
         '<article class="review-item is-correct">' +
           '<div class="review-top">' +
             '<span class="tag correct">Answer ' + LETTERS[q.answer] + '</span>' +
           '</div>' +
           '<p class="review-q">' + escapeHtml(q.question) + '</p>' +
+          imageHtml +
           '<dl class="review-answers">' +
             '<div><dt>Correct</dt><dd class="good">' + escapeHtml(correctText) + '</dd></div>' +
             '<div><dt>Options</dt><dd>' + q.options.map(escapeHtml).join(' &middot; ') + '</dd></div>' +
