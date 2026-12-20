@@ -610,8 +610,8 @@ strong { font-weight: 700; }
 
 .question-image {
   display: block;
-  width: min(100%, 360px);
-  max-height: 360px;
+  width: min(100%, 280px);
+  max-height: 220px;
   height: auto;
   margin: 0 auto 1.4rem;
   object-fit: contain;
@@ -1040,8 +1040,8 @@ kbd {
 
 .bank-question-image {
   display: block;
-  width: min(100%, 360px);
-  max-height: 360px;
+  width: min(100%, 280px);
+  max-height: 220px;
   height: auto;
   margin: 0 auto 0.9rem;
   object-fit: contain;
@@ -1192,6 +1192,12 @@ body.modal-open {
     width: 100%;
   }
 
+  .question-image,
+  .bank-question-image {
+    width: min(100%, 240px);
+    max-height: 190px;
+  }
+
   .question-actions {
     gap: 0.5rem;
   }
@@ -1244,6 +1250,12 @@ body.modal-open {
 @media (max-width: 420px) {
   .brand-text small {
     display: none;
+  }
+
+  .question-image,
+  .bank-question-image {
+    width: min(100%, 200px);
+    max-height: 160px;
   }
 
   .option {

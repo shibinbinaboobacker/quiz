@@ -190,6 +190,19 @@
     showScreen('screen-language');
   }
 
+  function showStartNotice(language) {
+    const isMalayalam = language === 'ml';
+    openModal({
+      title: isMalayalam ? 'മലയാളം ക്വിസ് ആരംഭിക്കുന്നു' : 'Quiz starting now',
+      text: isMalayalam
+        ? '30 ചോദ്യങ്ങൾ ലഭിക്കും. ഓരോ ചോദ്യത്തിനും 30 സെക്കൻഡ് സമയം ഉണ്ടായിരിക്കും.'
+        : 'You will have 30 questions. Each question has 30 seconds, and the full test is limited to 15 minutes.',
+      confirmLabel: isMalayalam ? 'ക്വിസ് ആരംഭിക്കുക' : 'Start quiz',
+      cancelLabel: isMalayalam ? 'പിന്നോട്ട്' : 'Go back',
+      onConfirm: function () { startTest(language); }
+    });
+  }
+
   function getLocalizedQuestion(question) {
     if (state.language === 'ml') {
       const translated = MALAYALAM_BY_ID.get(question.id);
@@ -690,8 +703,8 @@
     els.bankLanguageButton.addEventListener('click', function () {
       updateBankLanguage(state.language === 'ml' ? 'en' : 'ml');
     });
-    $('#language-en-btn').addEventListener('click', function () { startTest('en'); });
-    els.languageMalayalamButton.addEventListener('click', function () { startTest('ml'); });
+    $('#language-en-btn').addEventListener('click', function () { showStartNotice('en'); });
+    els.languageMalayalamButton.addEventListener('click', function () { showStartNotice('ml'); });
     $('#language-back-btn').addEventListener('click', goHome);
 
     $$('[data-home]').forEach(function (btn) {
