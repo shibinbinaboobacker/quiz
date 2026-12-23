@@ -177,10 +177,8 @@
   }
 
   function openInfoModal(type) {
-    const isNotice = type === 'notice';
-    els.infoTitle.textContent = isNotice ? 'അറിയിപ്പ്' : 'Help';
-    els.noticeContent.hidden = !isNotice;
-    els.helpContent.hidden = isNotice;
+    els.infoTitle.textContent = 'Help';
+    els.helpContent.hidden = false;
     infoModalOpener = document.activeElement;
     els.infoModal.hidden = false;
     document.body.classList.add('modal-open');
@@ -212,10 +210,10 @@
   function showStartNotice(language) {
     const isMalayalam = language === 'ml';
     openModal({
-      title: isMalayalam ? 'മലയാളം ക്വിസ് ആരംഭിക്കുന്നു' : 'Quiz starting now',
+      title: isMalayalam ? 'അറിയിപ്പ്' : 'Notice',
       text: isMalayalam
         ? 'ഈ വെബ്സൈറ്റിലെ എല്ലാ ചോദ്യങ്ങളും സർക്കാർ നൽകിയിട്ടുള്ളവയാണ്. ലേണേഴ്സ് ടെസ്റ്റിൽ ചോദിക്കുന്ന ചോദ്യങ്ങളും ഓപ്ഷനുകളുമാണ് ഇവിടെ നൽകിയിരിക്കുന്നത്.'
-        : 'All questions on this website are those provided by the Government. The questions and options given here are the ones asked in the Learners Test.',
+        : 'All questions on this website are those provided by the Government. The questions and options given here are the ones asked in the Learners Test. ',
       confirmLabel: isMalayalam ? 'ക്വിസ് ആരംഭിക്കുക' : 'Start quiz',
       cancelLabel: isMalayalam ? 'പിന്നോട്ട്' : 'Go back',
       onConfirm: function () { startTest(language); }
@@ -712,12 +710,10 @@
     els.infoModal = $('#info-modal');
     els.infoTitle = $('#info-title');
     els.infoClose = $('#info-close');
-    els.noticeContent = $('#notice-content');
     els.helpContent = $('#help-content');
   }
 
   function bindEvents() {
-    $('#notice-btn').addEventListener('click', function () { openInfoModal('notice'); });
     $('#help-btn').addEventListener('click', function () { openInfoModal('help'); });
     $('#start-test-btn').addEventListener('click', showLanguageSelection);
     $('#nav-start').addEventListener('click', showLanguageSelection);

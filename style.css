@@ -358,6 +358,17 @@ strong { font-weight: 700; }
   margin: 1.7rem 0 2.2rem;
 }
 
+.home-info-actions {
+  display: flex;
+  gap: 0.55rem;
+  margin: -1.35rem 0 1.6rem;
+}
+
+.home-info-actions .outline-btn {
+  padding: 0.42rem 0.9rem;
+  font-size: 0.82rem;
+}
+
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1087,7 +1098,7 @@ kbd {
   z-index: 90;
   display: grid;
   place-items: center;
-  padding: 1.2rem;
+  padding: 1cm;
   background: rgba(18, 54, 90, 0.32);
   backdrop-filter: blur(6px);
 }
@@ -1098,12 +1109,41 @@ kbd {
 
 .modal {
   width: min(100%, 430px);
+  max-height: calc(100vh - 2cm);
+  overflow-y: auto;
   padding: 1.6rem;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line-strong);
   background: var(--surface);
   box-shadow: var(--shadow-lg);
   animation: fade-up 0.25s ease both;
+}
+
+.info-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.info-modal-header h2 {
+  margin-bottom: 0.8rem;
+}
+
+.info-close {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.65rem;
+  line-height: 1;
+  font-size: 1.1rem;
+}
+
+.info-modal h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.4rem;
+}
+
+.info-modal p {
+  overflow-wrap: anywhere;
 }
 
 .modal h2 {
@@ -1125,6 +1165,12 @@ kbd {
 
 body.modal-open {
   overflow: hidden;
+}
+
+@supports (height: 100dvh) {
+  .modal {
+    max-height: calc(100dvh - 2cm);
+  }
 }
 
 /* ---------------------------------------------------------------- footer */
